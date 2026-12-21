@@ -1,0 +1,125 @@
+{
+  "quiz": [
+    {
+      "id": "m13-q1",
+      "diag": true,
+      "aula": "m13-a1",
+      "pergunta": "Qual destas descrições é o melhor ponto de partida para um projeto final?",
+      "opcoes": [
+        "Uma IA que ajuda qualquer pessoa em qualquer assunto de saúde",
+        "Um concorrente do ChatGPT feito só para advogados",
+        "Para a atendente do balcão, responder dúvidas de preço e troca consultando a tabela da loja, pronto quando acertar 18 de 20 perguntas de teste",
+        "Um agente que cuida sozinho de todas as tarefas de uma empresa"
+      ],
+      "correta": 2,
+      "explicacao": "Um bom projeto tem uma pessoa definida, uma tarefa e um critério medido. As outras opções são grandes ou vagas demais para testar e terminar."
+    },
+    {
+      "id": "m13-q2",
+      "aula": "m13-a1",
+      "pergunta": "No projeto do resumo para a consulta, feito a partir de um aplicativo de lembrete de remédios, qual função fica fora do escopo?",
+      "opcoes": [
+        "Sugerir o ajuste de uma dose com base nos registros",
+        "Listar as doses perdidas nas últimas semanas",
+        "Organizar as observações que a pessoa anotou",
+        "Reunir as perguntas que a pessoa quer fazer ao médico"
+      ],
+      "correta": 0,
+      "explicacao": "O sistema organiza e resume o que foi registrado. Orientar dose é decisão de profissional de saúde e fica fora, por desenho."
+    },
+    {
+      "id": "m13-q3",
+      "diag": true,
+      "aula": "m13-a4",
+      "pergunta": "Uma manchete diz que um modelo recém-lançado \"supera todos os concorrentes\". Você pensa em trocar o modelo do seu projeto. O que fazer antes?",
+      "opcoes": [
+        "Trocar logo, porque modelos novos são sempre melhores",
+        "Esperar seis meses para ver se a manchete se confirma",
+        "Perguntar ao próprio modelo novo se ele é melhor",
+        "Rodar o seu conjunto de testes no modelo novo e comparar com o atual"
+      ],
+      "correta": 3,
+      "explicacao": "Um benchmark geral mede outras tarefas. O que diz se o modelo é melhor para o seu sistema é o resultado nos seus casos, com custo e tempo anotados."
+    },
+    {
+      "id": "m13-q4",
+      "aula": "m13-a3",
+      "pergunta": "O que mais demonstra competência de engenharia em um portfólio de projetos com IA?",
+      "opcoes": [
+        "Uma lista longa de tecnologias usadas",
+        "Os testes com os números de cada versão, as decisões tomadas e os erros encontrados e corrigidos",
+        "Uma tela bonita, sem nenhuma explicação",
+        "Dez projetos começados e nenhum terminado"
+      ],
+      "correta": 1,
+      "explicacao": "Quem avalia quer ver o processo: como você mediu, o que decidiu e como reagiu às falhas. Isso mostra que o resultado não foi sorte."
+    },
+    {
+      "id": "m13-q5",
+      "aula": "m13-a2",
+      "pergunta": "Nas seis etapas do projeto, quando o conjunto de testes deve ser criado?",
+      "opcoes": [
+        "Só depois da publicação, com os erros dos usuários",
+        "No fim, se sobrar tempo",
+        "Logo depois do primeiro protótipo, antes de começar a melhorar o prompt",
+        "Antes da especificação, para não perder tempo escrevendo"
+      ],
+      "correta": 2,
+      "explicacao": "A primeira nota nos testes é a linha de base. Sem ela, você muda o prompt sem saber se melhorou ou piorou."
+    },
+    {
+      "id": "m13-q6",
+      "aula": "m13-a5",
+      "pergunta": "Os seus aplicativos começam a precisar guardar histórico de conversas e consultar registros. Qual estudo ajuda mais agora?",
+      "opcoes": [
+        "Treinar uma rede neural do zero",
+        "Álgebra linear avançada",
+        "Um terceiro curso de prompts",
+        "Bancos de dados e SQL"
+      ],
+      "correta": 3,
+      "explicacao": "Guardar e consultar estado é trabalho de banco de dados. Estudar o assunto que o projeto está pedindo é o jeito mais rápido de avançar."
+    }
+  ],
+  "prova": [
+    {
+      "id": "m13-p1",
+      "aula": "m13-a6",
+      "pergunta": "No assistente de uma loja, um cliente pergunta o preço de um produto. Pela lista de conferência, de onde deve vir o número da resposta?",
+      "opcoes": [
+        "Da memória do modelo, que conhece preços médios de mercado",
+        "De um exemplo de preço colocado uma vez no prompt",
+        "De uma consulta à tabela de preços, por ferramenta ou busca, com a fonte à vista",
+        "Da última conversa em que alguém perguntou esse preço"
+      ],
+      "correta": 2,
+      "explicacao": "Fato exato e que muda vem de dado consultado na hora. O modelo redige a resposta, e o número sai da tabela."
+    },
+    {
+      "id": "m13-p2",
+      "aula": "m13-a1",
+      "pergunta": "Qual frase é um bom critério de sucesso para o assistente da loja?",
+      "opcoes": [
+        "O assistente deve ser rápido, simpático e muito inteligente",
+        "Acertar pelo menos 18 das 20 perguntas do conjunto de teste e nunca informar preço que não está na tabela",
+        "Os clientes devem gostar das respostas",
+        "Usar o modelo mais avançado disponível no dia da publicação"
+      ],
+      "correta": 1,
+      "explicacao": "Um critério de sucesso é medido em casos de teste e diz com clareza quando o sistema está pronto. Adjetivos não permitem conferir nada."
+    },
+    {
+      "id": "m13-p3",
+      "aula": "m13-a5",
+      "pergunta": "Você mudou o prompt e a nota nos testes passou de 14 para 15 acertos em 20 casos, em uma única rodada. O que dá para concluir?",
+      "opcoes": [
+        "Pouco: um acerto em vinte cabe na variação normal do modelo, e é preciso mais casos ou mais rodadas",
+        "Que o prompt novo é 5% melhor, com certeza",
+        "Que o prompt antigo estava errado",
+        "Que o conjunto de testes deve ser descartado"
+      ],
+      "correta": 0,
+      "explicacao": "Com poucos casos e um modelo que varia de uma rodada para outra, uma diferença pequena pode ser ruído. Repetir a rodada ou ampliar o conjunto mostra se a melhora é real."
+    }
+  ]
+}

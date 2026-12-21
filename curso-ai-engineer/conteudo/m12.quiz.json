@@ -1,0 +1,125 @@
+{
+  "quiz": [
+    {
+      "id": "m12-q1",
+      "diag": true,
+      "aula": "m12-a2",
+      "pergunta": "Um assistente erra respostas porque não conhece as regras internas da empresa, que mudam todo mês. O que tentar primeiro?",
+      "opcoes": [
+        "Fazer fine-tuning do modelo com as regras atuais",
+        "Entregar as regras ao modelo na hora da pergunta, por busca ou colando o documento no contexto",
+        "Trocar para o modelo mais caro disponível",
+        "Aumentar o limite de tokens de saída"
+      ],
+      "correta": 1,
+      "explicacao": "Falta de conhecimento se resolve com contexto. Um modelo ajustado com as regras de hoje continuaria respondendo as regras antigas no mês que vem."
+    },
+    {
+      "id": "m12-q2",
+      "aula": "m12-a3",
+      "pergunta": "Um sistema classifica 50 mil avaliações de clientes por dia em positivo, neutro ou negativo. Qual mudança tende a reduzir mais o custo sem prejudicar o resultado?",
+      "opcoes": [
+        "Pedir respostas mais longas e detalhadas",
+        "Subir o nível de raciocínio para o máximo",
+        "Usar um modelo pequeno, que costuma dar conta de classificação simples",
+        "Ligar o streaming"
+      ],
+      "correta": 2,
+      "explicacao": "Classificação simples em grande volume é o caso típico do modelo pequeno, que pode custar dezenas de vezes menos. Streaming muda a sensação de espera, e não o custo."
+    },
+    {
+      "id": "m12-q3",
+      "aula": "m12-a4",
+      "pergunta": "A chamada ao modelo devolveu o erro 429, de limite de requisições. Qual é o tratamento adequado?",
+      "opcoes": [
+        "Repetir imediatamente, em laço, até funcionar",
+        "Trocar a chave de API por outra",
+        "Mostrar ao usuário o erro técnico e encerrar",
+        "Esperar e tentar de novo com intervalos crescentes, em número limitado de tentativas"
+      ],
+      "correta": 3,
+      "explicacao": "O limite de requisições é uma falha passageira. Repetir sem espera só piora o congestionamento, e a espera crescente dá tempo para o limite se recompor."
+    },
+    {
+      "id": "m12-q4",
+      "diag": true,
+      "aula": "m12-a6",
+      "pergunta": "Você quer mudar o prompt de um sistema que já tem usuários. Qual caminho é o mais seguro?",
+      "opcoes": [
+        "Editar o texto direto em produção e observar as reclamações",
+        "Salvar a nova versão em arquivo, rodar o conjunto de testes, comparar com a versão anterior e manter o caminho de volta",
+        "Mudar o prompt e o modelo ao mesmo tempo, para aproveitar a viagem",
+        "Pedir ao modelo que avalie se o novo prompt é melhor"
+      ],
+      "correta": 1,
+      "explicacao": "Prompt em produção é tratado como código: tem versão, passa pelos testes antes de ir ao ar e pode ser revertido. Mudar uma coisa por vez permite saber o que causou cada efeito."
+    },
+    {
+      "id": "m12-q5",
+      "aula": "m12-a5",
+      "pergunta": "Um assistente vai enviar um e-mail em nome do usuário. Qual desenho de tela é o mais adequado?",
+      "opcoes": [
+        "Mostrar o rascunho, deixar editar e enviar só depois da aprovação",
+        "Enviar na hora e avisar depois, para poupar cliques",
+        "Enviar e exibir um aviso de que a IA pode cometer erros",
+        "Esconder o texto e mostrar só a mensagem \"e-mail enviado\""
+      ],
+      "correta": 0,
+      "explicacao": "Enviar é uma ação que não tem volta. O padrão seguro é a IA propor um rascunho e a pessoa decidir, com a chance de corrigir antes."
+    },
+    {
+      "id": "m12-q6",
+      "aula": "m12-a7",
+      "pergunta": "Por que acompanhar o p95 da latência, além do tempo típico?",
+      "opcoes": [
+        "Porque ele mostra o custo de cada chamada",
+        "Porque ele é sempre menor do que a média",
+        "Porque ele mostra os casos mais lentos, que a média e a mediana escondem",
+        "Porque ele mede a qualidade das respostas"
+      ],
+      "correta": 2,
+      "explicacao": "O p95 é o tempo que 95% das respostas não ultrapassam. Ele revela a cauda lenta, que é onde as pessoas desistem de esperar."
+    }
+  ],
+  "prova": [
+    {
+      "id": "m12-p1",
+      "aula": "m12-a4",
+      "pergunta": "A API respondeu sem erro, mas o motivo de parada da resposta é max_tokens. O que isso significa e o que fazer?",
+      "opcoes": [
+        "A resposta está completa e pode ser usada normalmente",
+        "O modelo se recusou a responder, e o pedido deve ser reescrito",
+        "A chave de API atingiu o limite de gasto do mês",
+        "A resposta foi cortada no limite de saída e não deve ser tratada como completa"
+      ],
+      "correta": 3,
+      "explicacao": "Esse motivo de parada indica que o texto acabou porque o limite de tokens de saída foi atingido. O sistema precisa aumentar o limite, pedir menos ou avisar que a resposta está incompleta."
+    },
+    {
+      "id": "m12-p2",
+      "aula": "m12-a6",
+      "pergunta": "O fornecedor avisou que o modelo usado no seu sistema será desligado em três meses. Qual plano é o melhor?",
+      "opcoes": [
+        "Esperar a data e trocar o nome do modelo na configuração no último dia",
+        "Rodar agora o conjunto de testes no modelo sucessor, ajustar o prompt, comparar custo e tempo e trocar aos poucos",
+        "Reescrever todo o sistema para outro fornecedor",
+        "Ignorar o aviso, porque avisos de descontinuação costumam ser adiados"
+      ],
+      "correta": 1,
+      "explicacao": "Um modelo novo se comporta de outro jeito e pode até recusar parâmetros antigos. Testar cedo, ajustar e trocar de forma gradual evita que a migração vire emergência."
+    },
+    {
+      "id": "m12-p3",
+      "aula": "m12-a3",
+      "pergunta": "O modelo A custa metade do modelo B por chamada. Nos testes, A precisa em média de três tentativas e de revisão humana para concluir a tarefa, e B conclui na primeira. Como comparar os dois?",
+      "opcoes": [
+        "Pelo custo por tarefa concluída, incluindo as tentativas e o retrabalho",
+        "Pelo preço por milhão de tokens de entrada",
+        "Pelo tamanho da janela de contexto",
+        "Pela velocidade de geração de cada chamada isolada"
+      ],
+      "correta": 0,
+      "explicacao": "O que importa é quanto custa chegar ao resultado. Três chamadas mais o tempo de uma pessoa podem sair bem mais caros do que uma chamada de um modelo com preço maior."
+    }
+  ]
+}

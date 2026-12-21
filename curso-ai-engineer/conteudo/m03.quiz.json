@@ -1,0 +1,125 @@
+{
+  "quiz": [
+    {
+      "id": "m03-q1",
+      "diag": true,
+      "aula": "m03-a1",
+      "pergunta": "No contexto de um LLM, o que é um token?",
+      "opcoes": [
+        "Uma palavra inteira, sempre separada das outras por espaços",
+        "Uma letra ou um sinal de pontuação, contados um a um",
+        "Um pedaço de texto que o modelo trata como unidade",
+        "A chave secreta que dá acesso à API de um modelo"
+      ],
+      "correta": 2,
+      "explicacao": "O tokenizador corta o texto em pedaços, e cada pedaço é um token: uma palavra, parte de uma palavra ou um sinal. É em tokens que se medem limite, preço e tempo."
+    },
+    {
+      "id": "m03-q2",
+      "aula": "m03-a2",
+      "pergunta": "Em um espaço de embeddings, o que significa dois textos estarem próximos?",
+      "opcoes": [
+        "Que eles têm o mesmo tamanho, em número de palavras",
+        "Que eles têm sentido parecido, mesmo com outras palavras",
+        "Que eles foram escritos pela mesma pessoa ou empresa",
+        "Que eles usam exatamente as mesmas palavras, na mesma ordem"
+      ],
+      "correta": 1,
+      "explicacao": "Embeddings colocam perto o que tem significado parecido. Por isso uma busca semântica encontra \"encerramento de plano\" para a pergunta \"como cancelar minha assinatura\"."
+    },
+    {
+      "id": "m03-q3",
+      "aula": "m03-a4",
+      "pergunta": "Você faz a mesma pergunta duas vezes ao mesmo modelo e recebe respostas diferentes. Por quê?",
+      "opcoes": [
+        "Porque o modelo aprendeu com a primeira pergunta e se ajustou",
+        "Porque o modelo foi atualizado entre uma pergunta e a outra",
+        "Porque uma das respostas veio da conversa de outro usuário",
+        "Porque cada token é sorteado entre os mais prováveis"
+      ],
+      "correta": 3,
+      "explicacao": "A geração é uma sequência de sorteios. Um token diferente no começo leva o texto para outro caminho. Os pesos não mudaram entre as duas perguntas."
+    },
+    {
+      "id": "m03-q4",
+      "diag": true,
+      "aula": "m03-a6",
+      "pergunta": "Numa conversa longa, o assistente passa a ignorar uma regra dada no início. Qual é a causa mais provável?",
+      "opcoes": [
+        "A regra saiu da janela de contexto ou virou um resumo",
+        "O modelo se cansou depois de responder a muitas mensagens",
+        "O modelo concluiu que a regra estava errada e a descartou",
+        "A regra foi apagada dos pesos do modelo com o passar do tempo"
+      ],
+      "correta": 0,
+      "explicacao": "O modelo só enxerga o que está na janela daquela chamada. Quando a conversa passa do limite, o aplicativo corta ou resume o começo, e a instrução antiga pode sumir."
+    },
+    {
+      "id": "m03-q5",
+      "aula": "m03-a7",
+      "pergunta": "Por que um LLM às vezes inventa uma referência bibliográfica que parece real?",
+      "opcoes": [
+        "Porque foi programado para mentir quando não sabe a resposta",
+        "Porque a busca na internet falhou e ele não percebeu a falha",
+        "Porque ele gera o texto mais provável, sem conferir os fatos",
+        "Porque a referência existia e foi apagada depois do treino"
+      ],
+      "correta": 2,
+      "explicacao": "Não há consulta a uma base de fatos. Quando o conhecimento é fraco, o mecanismo ainda produz texto fluente com a forma de uma resposta certa. Por isso é preciso dar a fonte ou conferir."
+    },
+    {
+      "id": "m03-q6",
+      "aula": "m03-a8",
+      "pergunta": "Qual destas tarefas mais se beneficia de um nível alto de raciocínio (esforço)?",
+      "opcoes": [
+        "Traduzir para o inglês uma frase curta de um e-mail de trabalho",
+        "Corrigir a pontuação de um parágrafo que já está escrito",
+        "Dizer se um e-mail recebido é spam ou mensagem legítima",
+        "Planejar uma migração com várias restrições cruzadas"
+      ],
+      "correta": 3,
+      "explicacao": "Raciocínio rende em problemas de várias etapas e muitas restrições. Em tarefas simples, ele só acrescenta custo e espera."
+    }
+  ],
+  "prova": [
+    {
+      "id": "m03-p1",
+      "aula": "m03-a6",
+      "pergunta": "O que um aplicativo de chat envia ao modelo a cada nova mensagem do usuário?",
+      "opcoes": [
+        "Só a mensagem nova, porque o modelo guarda o resto na memória",
+        "Só as três últimas mensagens, por uma regra comum das APIs",
+        "A conversa até ali, inteira ou em versão cortada ou resumida",
+        "Nada, porque o modelo lê a conversa no banco de dados do aplicativo"
+      ],
+      "correta": 2,
+      "explicacao": "O modelo não tem memória entre chamadas. A continuidade de uma conversa vem do reenvio do histórico, e é por isso que conversas longas custam mais e podem perder o começo."
+    },
+    {
+      "id": "m03-p2",
+      "aula": "m03-a1",
+      "pergunta": "Uma chamada à API recebe 2.000 tokens de entrada e produz 500 tokens de saída. Em geral, como isso é cobrado?",
+      "opcoes": [
+        "Só a entrada é cobrada, porque a saída é cortesia do fornecedor",
+        "Entrada e saída são cobradas, e a saída costuma custar mais",
+        "Há um preço fixo por chamada, qualquer que seja o tamanho",
+        "Entrada e saída são cobradas pelo mesmo preço por token"
+      ],
+      "correta": 1,
+      "explicacao": "As APIs cobram pelos dois lados, com preços separados. O token de saída costuma custar várias vezes o de entrada, e por isso respostas curtas economizam mais."
+    },
+    {
+      "id": "m03-p3",
+      "aula": "m03-a7",
+      "pergunta": "Um assistente precisa responder a dúvidas sobre o contrato de um cliente com o menor risco de invenção. Qual abordagem ajuda mais?",
+      "opcoes": [
+        "Fazer a mesma pergunta duas vezes e ficar com a resposta mais longa",
+        "Pedir ao modelo que responda com segurança e sem hesitar",
+        "Perguntar \"você tem certeza?\" depois de cada resposta dele",
+        "Colocar o contrato na janela e exigir o trecho citado"
+      ],
+      "correta": 3,
+      "explicacao": "Dar a fonte e exigir o trecho amarram a resposta ao documento, e autorizar o \"não está no texto\" evita o chute. Tom confiante e insistência não verificam nada."
+    }
+  ]
+}

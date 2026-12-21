@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 330" style="max-width:520px" fill="none" stroke="currentColor" stroke-width="1.4">
+  <rect x="1" y="1" width="438" height="328"/>
+  <rect x="22" y="64" width="396" height="250"/>
+  <rect x="44" y="126" width="352" height="174"/>
+  <rect x="66" y="188" width="308" height="98" fill="currentColor" fill-opacity=".08"/>
+  <rect x="204" y="232" width="154" height="40" stroke-dasharray="5 4"/>
+  <g stroke="none" fill="currentColor" font-size="15" font-weight="600">
+    <text x="14" y="26">Inteligência artificial</text>
+    <text x="36" y="89">Machine learning</text>
+    <text x="58" y="151">Deep learning</text>
+    <text x="80" y="213">IA generativa</text>
+    <text x="281" y="257" text-anchor="middle" font-size="14">LLM</text>
+  </g>
+  <g stroke="none" fill="currentColor" font-size="12.5" opacity=".78">
+    <text x="14" y="46">regras, busca, planejamento</text>
+    <text x="36" y="109">aprende com exemplos</text>
+    <text x="58" y="171">redes neurais de muitas camadas</text>
+    <text x="80" y="254">cria texto, imagem,</text>
+    <text x="80" y="271">áudio, código</text>
+  </g>
+</svg>

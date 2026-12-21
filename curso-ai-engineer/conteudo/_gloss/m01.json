@@ -1,0 +1,18 @@
+[
+  { "termo": "AI Engineer", "en": "AI engineer", "def": "Profissional que constrói produtos e sistemas em cima de modelos de IA já prontos, cuidando de instruções, contexto, ferramentas, testes, custo e segurança.", "aula": "m01-a1" },
+  { "termo": "Inteligência artificial (IA)", "en": "artificial intelligence, AI", "def": "Qualquer técnica que faz uma máquina executar tarefas que parecem exigir inteligência.", "aula": "m01-a2" },
+  { "termo": "Machine learning", "en": "machine learning, ML", "def": "Parte da IA em que o sistema aprende padrões a partir de exemplos, em vez de seguir regras escritas por alguém. Em português, aprendizado de máquina.", "aula": "m01-a2" },
+  { "termo": "Deep learning", "en": "deep learning", "def": "Machine learning feito com redes neurais de muitas camadas. Em português, aprendizado profundo.", "aula": "m01-a2" },
+  { "termo": "IA generativa", "en": "generative AI, GenAI", "def": "Modelos que produzem conteúdo novo, como texto, imagem, áudio, vídeo e código.", "aula": "m01-a2" },
+  { "termo": "LLM", "en": "large language model", "def": "Grande modelo de linguagem: o tipo de modelo generativo por trás do Claude, do GPT, do Gemini e do Grok.", "aula": "m01-a2" },
+  { "termo": "Modelo de fundação", "en": "foundation model", "def": "Modelo grande, treinado uma vez com dados muito variados, que serve de base para muitas tarefas.", "aula": "m01-a2" },
+  { "termo": "AGI", "en": "artificial general intelligence", "def": "IA capaz de fazer a maior parte do trabalho intelectual humano. Não tem definição aceita por todos.", "aula": "m01-a2" },
+  { "termo": "Sistema especialista", "en": "expert system", "def": "Programa antigo de IA em que o conhecimento era escrito à mão, na forma de regras.", "aula": "m01-a3" },
+  { "termo": "Transformer", "en": "Transformer", "def": "Arquitetura de rede neural apresentada em 2017, base dos LLMs atuais.", "aula": "m01-a3" },
+  { "termo": "Modelo", "en": "model", "def": "Arquivo com os parâmetros aprendidos no treino que, combinados pela arquitetura, transformam uma entrada em uma saída.", "aula": "m01-a4" },
+  { "termo": "Parâmetros ou pesos", "en": "parameters, weights", "def": "Os números que formam o modelo e são ajustados durante o treino.", "aula": "m01-a4" },
+  { "termo": "Treino", "en": "training", "def": "Processo que ajusta os pesos do modelo usando grandes volumes de dados. Acontece antes do uso e termina.", "aula": "m01-a4" },
+  { "termo": "Inferência", "en": "inference", "def": "Uso do modelo já treinado para produzir uma resposta. Os pesos não mudam.", "aula": "m01-a4" },
+  { "termo": "Data de corte", "en": "knowledge cutoff", "def": "Data até a qual vão os dados usados no treino. O modelo desconhece o que veio depois.", "aula": "m01-a4" },
+  { "termo": "System prompt", "en": "system prompt", "def": "Texto de instruções enviado ao modelo antes da conversa, que define como ele deve se comportar. Nos aplicativos, é escrito pela empresa e você não vê.", "aula": "m01-a5" }
+]

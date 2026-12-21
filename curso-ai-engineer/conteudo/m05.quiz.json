@@ -1,0 +1,125 @@
+{
+  "quiz": [
+    {
+      "id": "m05-q1",
+      "diag": true,
+      "aula": "m05-a1",
+      "pergunta": "Você pede \"faça uma tabela de preços dos meus produtos\" e recebe uma tabela genérica, com itens que você não vende. Qual é a causa mais provável?",
+      "opcoes": [
+        "O modelo não foi treinado para montar tabelas",
+        "O pedido deixou decisões em aberto e o modelo completou com o que é mais comum",
+        "O pedido deveria ter sido escrito em inglês",
+        "O aplicativo estava com a memória desligada"
+      ],
+      "correta": 1,
+      "explicacao": "O modelo só conhece o que está escrito na conversa. Quando falta informação, ele não pergunta: preenche com o padrão mais comum, e a resposta sai genérica."
+    },
+    {
+      "id": "m05-q2",
+      "aula": "m05-a2",
+      "pergunta": "Qual destes trechos de um pedido é um critério de pronto?",
+      "opcoes": [
+        "\"Você é um especialista em vendas no varejo.\"",
+        "\"A lista de preços está entre as marcas <precos>.\"",
+        "\"Pronto quando um cliente entender, em uma leitura, o que muda e quando.\"",
+        "\"Escreva em tom de conversa, sem emoji.\""
+      ],
+      "correta": 2,
+      "explicacao": "O critério de pronto diz como o resultado será julgado. As outras opções são papel, material e formato."
+    },
+    {
+      "id": "m05-q3",
+      "diag": true,
+      "aula": "m05-a3",
+      "pergunta": "Para que servem marcas como `<email>` e `</email>` em volta de um texto colado no pedido?",
+      "opcoes": [
+        "Para mostrar onde o material começa e termina, separado das instruções",
+        "Para o modelo responder em formato HTML",
+        "Para o pedido gastar menos tokens",
+        "Para ligar o modo de raciocínio do modelo"
+      ],
+      "correta": 0,
+      "explicacao": "Delimitadores separam as partes do pedido. O modelo distingue melhor instrução de material, e você pode citar cada parte pelo nome."
+    },
+    {
+      "id": "m05-q4",
+      "aula": "m05-a3",
+      "pergunta": "Você deu três exemplos de resposta e os três começam com \"Olá, tudo bem?\". Agora toda resposta começa assim, mesmo quando não combina. O que aconteceu?",
+      "opcoes": [
+        "O modelo decorou os exemplos durante o treino",
+        "O nível de raciocínio estava baixo demais",
+        "A memória do aplicativo guardou a saudação",
+        "O modelo copiou o que os exemplos tinham em comum"
+      ],
+      "correta": 3,
+      "explicacao": "Exemplos são a instrução mais forte de um pedido. O modelo reproduz o que eles compartilham, inclusive coincidências. A saída é variar os exemplos."
+    },
+    {
+      "id": "m05-q5",
+      "aula": "m05-a4",
+      "pergunta": "A regra \"responda sempre em tom de conversa, sem emoji\" vale para todas as respostas de um projeto. Onde ela deve ficar?",
+      "opcoes": [
+        "No fim de cada pedido, em letras maiúsculas",
+        "Nas instruções permanentes do projeto",
+        "Dentro de um dos exemplos, sem aviso",
+        "Na primeira mensagem de cada conversa nova"
+      ],
+      "correta": 1,
+      "explicacao": "O que vale sempre vai nas instruções permanentes, que acompanham todas as conversas do projeto. O pedido fica só com a tarefa da vez."
+    },
+    {
+      "id": "m05-q6",
+      "aula": "m05-a6",
+      "pergunta": "A versão nova do seu pedido corrigiu o caso que estava falhando. Qual é o próximo passo?",
+      "opcoes": [
+        "Dar o pedido por pronto e apagar a versão antiga",
+        "Aproveitar e mudar mais três coisas de uma vez",
+        "Subir o nível de raciocínio para garantir",
+        "Rodar de novo todos os casos de teste"
+      ],
+      "correta": 3,
+      "explicacao": "O conserto de um caso costuma quebrar outro. Só rodando todos os casos de novo você sabe se a mudança melhorou o conjunto."
+    }
+  ],
+  "prova": [
+    {
+      "id": "m05-p1",
+      "aula": "m05-a5",
+      "pergunta": "Uma tarefa tem quatro partes: organizar dados, conferir, decidir e escrever. Feita em um pedido só, a resposta sai rasa em todas. Qual é a melhor mudança?",
+      "opcoes": [
+        "Reescrever o pedido em letras maiúsculas",
+        "Mandar o mesmo pedido várias vezes e escolher a melhor resposta",
+        "Encadear pedidos, um trabalho por etapa, conferindo o resultado entre elas",
+        "Acrescentar \"pense passo a passo\" ao final"
+      ],
+      "correta": 2,
+      "explicacao": "No encadeamento, cada etapa recebe um trabalho só e a saída de uma alimenta a seguinte. Você confere no meio e o erro não se propaga."
+    },
+    {
+      "id": "m05-p2",
+      "aula": "m05-a7",
+      "pergunta": "Depois de três horas na mesma conversa, as respostas ficaram confusas e voltaram a citar decisões que você já tinha abandonado. O que fazer primeiro?",
+      "opcoes": [
+        "Pedir um resumo do que ficou decidido e continuar em uma conversa nova",
+        "Subir o nível de raciocínio para o máximo",
+        "Colar de novo todos os documentos na mesma conversa",
+        "Repetir a última pergunta com mais ênfase"
+      ],
+      "correta": 0,
+      "explicacao": "A janela ficou cheia de material velho. Resumir o que vale e recomeçar entrega ao modelo um contexto curto e atual."
+    },
+    {
+      "id": "m05-p3",
+      "aula": "m05-a4",
+      "pergunta": "Qual destas instruções tende a funcionar melhor nos modelos atuais?",
+      "opcoes": [
+        "\"NUNCA, EM HIPÓTESE ALGUMA, USE TABELA!!!\"",
+        "\"Se usar tabela, você será desligado.\"",
+        "\"Pense passo a passo e depois não use tabela.\"",
+        "\"Não use tabela, porque o texto vai para o WhatsApp, que não mostra tabelas.\""
+      ],
+      "correta": 3,
+      "explicacao": "Tom normal com o motivo ao lado. Sabendo a razão, o modelo acerta também os casos que a regra não previu. Gritos e ameaças fazem a regra ser aplicada onde não devia."
+    }
+  ]
+}

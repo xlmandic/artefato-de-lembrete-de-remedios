@@ -1,0 +1,125 @@
+{
+  "quiz": [
+    {
+      "id": "m02-q1",
+      "aula": "m02-a1",
+      "pergunta": "Na programação tradicional, uma pessoa escreve as regras. No machine learning, o que o computador recebe e o que ele produz?",
+      "opcoes": [
+        "Recebe regras escritas por pessoas e dados, e produz as respostas",
+        "Recebe exemplos com as respostas e ajusta os números de uma função",
+        "Recebe só as respostas e inventa os dados que estavam faltando",
+        "Recebe um banco de dados e guarda cada exemplo para consultar depois"
+      ],
+      "correta": 1,
+      "explicacao": "No machine learning os papéis se invertem: entram dados com as respostas e sai a regra, na forma dos parâmetros ajustados. O modelo não guarda os exemplos, guarda os números."
+    },
+    {
+      "id": "m02-q2",
+      "diag": true,
+      "aula": "m02-a2",
+      "pergunta": "O que são os pesos de uma rede neural?",
+      "opcoes": [
+        "Instruções que os programadores escrevem para cada neurônio",
+        "Os textos usados no treino, guardados inteiros dentro do modelo",
+        "Números que dizem quanto cada ligação entre neurônios conta",
+        "A quantidade de memória da placa de vídeo usada no treino"
+      ],
+      "correta": 2,
+      "explicacao": "Cada ligação entre neurônios tem um número, o peso, ajustado durante o treino. O que o modelo sabe está espalhado nesses números, e ninguém os escreve à mão."
+    },
+    {
+      "id": "m02-q3",
+      "aula": "m02-a3",
+      "pergunta": "Durante o treino, para que serve a função de perda (loss)?",
+      "opcoes": [
+        "Para apagar do conjunto de treino os exemplos de pior qualidade",
+        "Para escolher quantas camadas e neurônios a rede vai ter",
+        "Para acelerar as contas que a placa de vídeo faz no treino",
+        "Para medir, com um número, o tamanho do erro do modelo"
+      ],
+      "correta": 3,
+      "explicacao": "A perda resume o erro em um número. É esse número que o treino tenta reduzir, mexendo os pesos na direção em que ele cai."
+    },
+    {
+      "id": "m02-q4",
+      "aula": "m02-a3",
+      "pergunta": "A taxa de aprendizado de um treino está alta demais. O que tende a acontecer?",
+      "opcoes": [
+        "O erro oscila ou piora, porque cada ajuste passa do ponto",
+        "O treino fica muito lento, com ajustes minúsculos a cada passo",
+        "O modelo decora os exemplos e deixa de generalizar bem",
+        "Nada muda no treino, porque a taxa só afeta a inferência"
+      ],
+      "correta": 0,
+      "explicacao": "A taxa de aprendizado é o tamanho do passo na descida. Passo grande demais pula por cima do ponto baixo e fica quicando. O treino lento é o caso do passo pequeno demais."
+    },
+    {
+      "id": "m02-q5",
+      "diag": true,
+      "aula": "m02-a4",
+      "pergunta": "Um modelo acerta 99% dos exemplos de treino e 60% dos exemplos novos. Qual é o diagnóstico mais provável?",
+      "opcoes": [
+        "Underfitting, porque o modelo é simples demais para a tarefa",
+        "Taxa de aprendizado baixa demais durante todo o treino",
+        "Overfitting, porque ele decorou os exemplos do treino",
+        "Falta de memória na placa de vídeo durante a inferência"
+      ],
+      "correta": 2,
+      "explicacao": "Ir muito bem no treino e mal em dados novos é a assinatura do overfitting. O modelo se moldou a particularidades dos exemplos em vez de capturar o padrão geral."
+    },
+    {
+      "id": "m02-q6",
+      "aula": "m02-a5",
+      "pergunta": "Por que o aprendizado autossupervisionado foi decisivo para os LLMs?",
+      "opcoes": [
+        "Porque dispensa o uso de GPUs nas etapas mais caras do treino",
+        "Porque se baseia nas recompensas e punições de um jogo",
+        "Porque nele pessoas rotulam cada frase à mão, com cuidado",
+        "Porque o próprio texto traz a resposta, sem rótulo humano"
+      ],
+      "correta": 3,
+      "explicacao": "Esconder um pedaço do texto e pedir ao modelo para prevê-lo cria exercícios com gabarito a partir de qualquer texto. Sem depender de rotulagem manual, o treino pôde usar trilhões de palavras."
+    }
+  ],
+  "prova": [
+    {
+      "id": "m02-p1",
+      "aula": "m02-a4",
+      "pergunta": "Uma equipe testa dez versões de um modelo, escolhe a que foi melhor no conjunto de teste e divulga essa nota como o desempenho esperado em uso real. Qual é o problema?",
+      "opcoes": [
+        "Nenhum, porque o conjunto de teste existe justamente para isso",
+        "A nota ficou otimista, porque o teste foi usado para escolher",
+        "Dez versões é pouco para tirar qualquer conclusão confiável",
+        "O conjunto de teste deveria ser igual ao conjunto de treino"
+      ],
+      "correta": 1,
+      "explicacao": "Quando o conjunto de teste orienta escolhas, as escolhas se moldam a ele e a nota sai inflada. Comparar versões é papel do conjunto de validação; o teste fica trancado até a medida final."
+    },
+    {
+      "id": "m02-p2",
+      "aula": "m02-a6",
+      "pergunta": "Um modelo de pesos abertos foi quantizado para rodar num notebook. O que mudou nele?",
+      "opcoes": [
+        "Ele foi treinado de novo, com mais dados e por mais tempo",
+        "Ele ganhou parâmetros novos para compensar a memória menor",
+        "Ele passou a consultar a internet para economizar memória",
+        "Cada parâmetro passou a ser guardado com menos bits"
+      ],
+      "correta": 3,
+      "explicacao": "Quantizar é reduzir a precisão com que cada parâmetro é guardado. O número de parâmetros continua o mesmo, o arquivo encolhe e a qualidade cai um pouco."
+    },
+    {
+      "id": "m02-p3",
+      "aula": "m02-a3",
+      "pergunta": "Qual sequência descreve um passo do treino de uma rede neural?",
+      "opcoes": [
+        "Corrigir os pesos, prever, medir o erro e sortear novos dados",
+        "Medir o erro, prever, escolher a arquitetura e corrigir os pesos",
+        "Prever, medir o erro, calcular a direção e corrigir os pesos",
+        "Decorar o exemplo, apagar o exemplo, prever e repetir o ciclo"
+      ],
+      "correta": 2,
+      "explicacao": "O ciclo é prever com os pesos atuais, medir a perda, calcular o gradiente por retropropagação e ajustar os pesos um pouco na direção que reduz a perda. Depois vem o próximo lote."
+    }
+  ]
+}

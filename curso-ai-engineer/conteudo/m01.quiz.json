@@ -1,0 +1,125 @@
+{
+  "quiz": [
+    {
+      "id": "m01-q1",
+      "diag": true,
+      "aula": "m01-a2",
+      "pergunta": "Qual frase descreve corretamente a relação entre IA, machine learning e deep learning?",
+      "opcoes": [
+        "São três nomes para a mesma tecnologia",
+        "Deep learning é uma parte do machine learning, que é uma parte da IA",
+        "Machine learning é uma parte do deep learning, que é uma parte da IA",
+        "IA é uma parte do machine learning"
+      ],
+      "correta": 1,
+      "explicacao": "As áreas se encaixam como caixas: IA é o todo, machine learning é a parte que aprende com exemplos, e deep learning é o machine learning feito com redes neurais profundas."
+    },
+    {
+      "id": "m01-q2",
+      "aula": "m01-a4",
+      "pergunta": "Você passa uma hora ensinando a um modelo os termos internos da sua empresa. No dia seguinte, abre uma conversa nova, com a memória do aplicativo desligada. O que acontece?",
+      "opcoes": [
+        "Ele lembra, porque aprendeu com a conversa de ontem",
+        "Ele lembra apenas se for exatamente a mesma versão do modelo",
+        "Ele não lembra, porque os pesos do modelo não mudam durante o uso",
+        "Ele lembra se você for assinante de um plano pago"
+      ],
+      "correta": 2,
+      "explicacao": "Conversar é inferência, e na inferência os pesos não mudam. Sem um recurso de memória do aplicativo, uma conversa nova começa do zero."
+    },
+    {
+      "id": "m01-q3",
+      "diag": true,
+      "aula": "m01-a4",
+      "pergunta": "O que é inferência?",
+      "opcoes": [
+        "O ajuste dos pesos do modelo com novos dados",
+        "O uso do modelo já treinado para produzir uma resposta",
+        "A coleta dos dados que serão usados no treino",
+        "A escolha da arquitetura do modelo"
+      ],
+      "correta": 1,
+      "explicacao": "Inferência é o uso do modelo pronto. Cada mensagem que você manda e cada resposta que recebe é uma inferência. O ajuste dos pesos é o treino."
+    },
+    {
+      "id": "m01-q4",
+      "aula": "m01-a5",
+      "pergunta": "Um assistente respondeu à sua pergunta citando notícias de ontem, com links. Qual é a explicação mais provável?",
+      "opcoes": [
+        "O modelo foi treinado de novo ontem à noite, com as notícias do dia",
+        "O modelo entra na internet por conta própria sempre que acha necessário",
+        "O aplicativo fez uma busca e colocou os resultados na conversa",
+        "O modelo deduziu as notícias de ontem a partir de padrões do passado"
+      ],
+      "correta": 2,
+      "explicacao": "O conhecimento do modelo para na data de corte. Informação recente chega por uma ferramenta de busca que o aplicativo oferece. O modelo lê os resultados e escreve a resposta."
+    },
+    {
+      "id": "m01-q5",
+      "aula": "m01-a1",
+      "pergunta": "Qual tarefa descreve melhor o trabalho de um AI Engineer?",
+      "opcoes": [
+        "Inventar uma arquitetura nova de rede neural e publicar o método de treino",
+        "Montar um sistema em cima de um modelo pronto, com instruções, contexto e testes",
+        "Coletar e rotular milhões de imagens para treinar um modelo do zero",
+        "Projetar e fabricar os chips usados nos centros de dados de treino"
+      ],
+      "correta": 1,
+      "explicacao": "O AI Engineer parte de um modelo que já existe e constrói o que fica em volta: o que o modelo recebe, o que pode fazer e como a qualidade é medida."
+    },
+    {
+      "id": "m01-q6",
+      "aula": "m01-a3",
+      "pergunta": "Por que um LLM pode errar de formas que um programa tradicional não erraria?",
+      "opcoes": [
+        "Porque aprendeu padrões em exemplos, em vez de seguir regras escritas",
+        "Porque roda em computadores mais lentos que os de um programa comum",
+        "Porque foi programado para errar de vez em quando e parecer humano",
+        "Porque só entende bem o inglês e traduz mal as outras línguas"
+      ],
+      "correta": 0,
+      "explicacao": "Um programa tradicional faz exatamente o que as regras mandam. Um LLM produz o que é provável segundo os padrões que aprendeu, o que o torna flexível e também capaz de errar com confiança."
+    }
+  ],
+  "prova": [
+    {
+      "id": "m01-p1",
+      "aula": "m01-a4",
+      "pergunta": "O que é a data de corte (knowledge cutoff) de um modelo?",
+      "opcoes": [
+        "O dia em que o modelo deixa de funcionar",
+        "O limite de mensagens por dia de um plano",
+        "A data até a qual vão os dados usados no treino",
+        "A data em que o aplicativo foi lançado"
+      ],
+      "correta": 2,
+      "explicacao": "O treino usa dados coletados até certo dia. O que aconteceu depois o modelo só conhece se a informação for entregue na hora da pergunta."
+    },
+    {
+      "id": "m01-p2",
+      "aula": "m01-a2",
+      "pergunta": "Uma loja quer prever quantas unidades de cada produto vai vender no mês que vem, a partir do histórico de vendas. Qual abordagem costuma ser a mais adequada?",
+      "opcoes": [
+        "Um LLM, porque é a tecnologia mais nova",
+        "Um modelo gerador de imagens",
+        "Machine learning clássico, treinado no histórico de vendas",
+        "Um sistema de regras escritas à mão para cada produto"
+      ],
+      "correta": 2,
+      "explicacao": "Previsão numérica a partir de dados em tabela é terreno do machine learning clássico: mais barato, mais rápido e mais previsível do que um LLM para essa tarefa."
+    },
+    {
+      "id": "m01-p3",
+      "aula": "m01-a5",
+      "pergunta": "Você usa um modelo pelo aplicativo de chat e depois o mesmo modelo pela API. Pela API ele não sabe que dia é hoje. Por quê?",
+      "opcoes": [
+        "Porque a API entrega uma versão mais fraca e mais antiga do modelo",
+        "Porque a data vinha do aplicativo, e na API quem monta o contexto é você",
+        "Porque a API é mais lenta e o relógio do modelo fica atrasado",
+        "Porque os modelos só conseguem informar a data em conversas em inglês"
+      ],
+      "correta": 1,
+      "explicacao": "O modelo não tem relógio. No aplicativo, a data vem escrita nas instruções que a empresa envia junto com a conversa. Pela API, você decide o que entra."
+    }
+  ]
+}

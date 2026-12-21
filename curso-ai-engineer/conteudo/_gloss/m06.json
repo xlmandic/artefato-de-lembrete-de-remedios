@@ -1,0 +1,18 @@
+[
+  { "termo": "Terminal", "en": "terminal, shell", "def": "Janela em que você dá ordens ao computador por escrito. O programa que interpreta essas ordens se chama shell.", "aula": "m06-a1" },
+  { "termo": "HTTP", "en": "HTTP, HTTPS", "def": "As regras da conversa entre um programa que pede (cliente) e um que responde (servidor) na internet. O HTTPS é a versão com o conteúdo criptografado.", "aula": "m06-a2" },
+  { "termo": "Requisição", "en": "request", "def": "O pedido que um cliente envia a um servidor, com método, endereço, cabeçalhos e, às vezes, um corpo com dados.", "aula": "m06-a2" },
+  { "termo": "Código de status", "en": "status code", "def": "Número de três algarismos que resume o desfecho de uma requisição: 200 deu certo, 401 falhou a credencial, 404 não existe, 429 pedidos demais, 500 erro no servidor.", "aula": "m06-a2" },
+  { "termo": "Endpoint", "en": "endpoint", "def": "O endereço de um recurso específico de uma API, como /v1/pedidos.", "aula": "m06-a2" },
+  { "termo": "JSON", "en": "JSON, JavaScript Object Notation", "def": "Formato de texto em que os programas trocam dados, feito de objetos, listas, textos, números, booleanos e nulo. Converter esse texto em dados utilizáveis se chama parse.", "aula": "m06-a3" },
+  { "termo": "API", "en": "application programming interface", "def": "O conjunto de pedidos que um programa aceita de outros programas, com as respostas que devolve. Funciona como um balcão de atendimento entre sistemas.", "aula": "m06-a4" },
+  { "termo": "Chave de API", "en": "API key", "def": "Texto secreto que identifica quem faz os pedidos a uma API e em que conta eles serão cobrados.", "aula": "m06-a4" },
+  { "termo": "SDK", "en": "software development kit", "def": "Biblioteca oficial que embrulha as chamadas de uma API em funções de uma linguagem, como Python ou JavaScript.", "aula": "m06-a4" },
+  { "termo": "Variável de ambiente", "en": "environment variable", "def": "Valor com nome, guardado no sistema e fora do código, que o programa lê na hora de rodar. É o lugar das chaves e senhas.", "aula": "m06-a5" },
+  { "termo": "Git", "en": "Git", "def": "Programa de controle de versão que guarda o histórico de um projeto. A pasta do projeto com esse histórico se chama repositório.", "aula": "m06-a6" },
+  { "termo": "Commit", "en": "commit", "def": "Uma foto do projeto em um momento, com autor, data e uma mensagem que diz o que mudou.", "aula": "m06-a6" },
+  { "termo": "Pull request", "en": "pull request, PR", "def": "Proposta de juntar as mudanças de uma branch em outra. Mostra o diff, que é a comparação linha por linha, e espera revisão.", "aula": "m06-a6" },
+  { "termo": "Traceback", "en": "traceback, stack trace", "def": "Relatório que um programa imprime quando quebra. Lê-se de baixo para cima: a última linha diz o erro e as de cima dizem onde ele aconteceu.", "aula": "m06-a7" },
+  { "termo": "Front-end e back-end", "en": "front-end, back-end", "def": "Front-end é a parte do aplicativo que roda no aparelho do usuário e que qualquer um pode inspecionar. Back-end é a parte que roda em um servidor e guarda regras e segredos.", "aula": "m06-a8" },
+  { "termo": "Deploy", "en": "deploy, deployment", "def": "Colocar um aplicativo no ar, em uma hospedagem que fica ligada e acessível a outras pessoas.", "aula": "m06-a8" }
+]

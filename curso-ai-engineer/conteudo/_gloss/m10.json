@@ -1,0 +1,17 @@
+[
+  { "termo": "Eval", "en": "evaluation", "def": "Conjunto de casos de teste, com um método de correção, que dá uma nota a um sistema de IA. É o teste automatizado do mundo da IA.", "aula": "m10-a1" },
+  { "termo": "Caso de teste", "en": "test case", "def": "Uma entrada guardada junto com o resultado que se espera dela e o motivo de estar na lista.", "aula": "m10-a2" },
+  { "termo": "Caso de borda", "en": "edge case", "def": "Situação no limite do que o sistema deve tratar, como uma mensagem vazia ou um pedido fora do assunto.", "aula": "m10-a2" },
+  { "termo": "Conjunto reservado", "en": "holdout set", "def": "Parte dos casos de teste que fica guardada e não participa dos ajustes. Serve para confirmar, no fim, se a melhora vale para casos novos.", "aula": "m10-a2" },
+  { "termo": "Corretor", "en": "grader", "def": "O que dá a nota a uma resposta no eval. Pode ser um trecho de código, um modelo ou uma pessoa.", "aula": "m10-a3" },
+  { "termo": "Corretor por código", "en": "code-based grader", "def": "Programa que confere a resposta de forma mecânica: formato, valores, presença de termos, ferramentas chamadas.", "aula": "m10-a3" },
+  { "termo": "Modelo juiz", "en": "LLM as judge", "def": "Modelo usado para corrigir as respostas de outro modelo, seguindo uma rubrica.", "aula": "m10-a4" },
+  { "termo": "Rubrica", "en": "rubric", "def": "Os critérios e a escala que orientam uma correção. Boas rubricas têm critérios observáveis e escala curta.", "aula": "m10-a4" },
+  { "termo": "Calibração", "en": "calibration", "def": "Comparar as notas de um modelo juiz com as de uma pessoa, em uma amostra, e ajustar a rubrica até as duas concordarem.", "aula": "m10-a4" },
+  { "termo": "Fidelidade", "en": "faithfulness, groundedness", "def": "O quanto uma resposta se apoia só no material que foi fornecido, sem acrescentar o que não está lá.", "aula": "m10-a5" },
+  { "termo": "Análise de erros", "en": "error analysis", "def": "Ler os casos que falharam, um a um, e agrupá-los por causa, para decidir o que consertar primeiro.", "aula": "m10-a6" },
+  { "termo": "Regressão", "en": "regression", "def": "Algo que funcionava e parou de funcionar depois de uma mudança no prompt, no sistema ou no modelo.", "aula": "m10-a6" },
+  { "termo": "Trace", "en": "trace", "def": "O registro completo de um pedido, com todas as chamadas ao modelo e às ferramentas feitas para atendê-lo.", "aula": "m10-a7" },
+  { "termo": "Observabilidade", "en": "observability", "def": "A capacidade de ver, pelos registros e pelos números, o que um sistema está fazendo em produção.", "aula": "m10-a7" },
+  { "termo": "Avaliação offline e online", "en": "offline and online evaluation", "def": "Offline é a avaliação feita no conjunto de testes, antes de publicar. Online é a que acompanha o sistema em uso real.", "aula": "m10-a7" }
+]
