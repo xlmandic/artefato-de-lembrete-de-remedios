@@ -21,9 +21,9 @@
       "pergunta": "Como é cobrado o uso de um modelo pela API?",
       "opcoes": [
         "Por token, com um preço para a entrada e outro, maior, para a saída",
-        "Por mensagem enviada, com preço fixo",
-        "Por minuto de processamento no servidor",
-        "Por mensalidade, como no aplicativo de chat"
+        "Por mensagem enviada, com preço fixo, qualquer que seja o tamanho dela",
+        "Por minuto de processamento no servidor, medido do envio até a resposta",
+        "Por mensalidade, como no aplicativo de chat, com um limite de mensagens"
       ],
       "correta": 0,
       "explicacao": "Paga-se pelo que entra e pelo que sai, em tokens. A saída custa mais, e o raciocínio do modelo conta como saída."
@@ -35,7 +35,7 @@
       "opcoes": [
         "Pelos 16.000, porque foram reservados",
         "Por 8.000, a metade do teto",
-        "Nada, porque a saída ficou abaixo do teto",
+        "Nada, porque a saída ficou abaixo do teto definido na chamada",
         "Pelos 300 gerados, porque o valor é só um teto"
       ],
       "correta": 3,
@@ -73,9 +73,9 @@
       "pergunta": "O que o streaming muda em uma chamada?",
       "opcoes": [
         "A resposta chega em pedaços, e a espera até a primeira palavra diminui",
-        "O custo da resposta cai pela metade",
-        "O modelo raciocina mais depressa",
-        "O histórico deixa de ser reenviado"
+        "O custo da resposta cai pela metade, porque os tokens saem em blocos",
+        "O modelo raciocina mais depressa e termina a resposta em menos tempo",
+        "O histórico deixa de ser reenviado, porque a conexão fica aberta"
       ],
       "correta": 0,
       "explicacao": "O streaming entrega o texto enquanto ele é gerado. Os tokens e o preço são os mesmos da chamada comum."
@@ -87,9 +87,9 @@
       "aula": "m07-a8",
       "pergunta": "As instruções de sistema de um assistente começam com a data e a hora atuais, seguidas de um manual de dez páginas. O cache de prompt nunca é aproveitado. Por quê?",
       "opcoes": [
-        "Porque manuais longos não podem entrar no cache",
-        "Porque o cache só funciona com streaming ligado",
-        "Porque o cache vale apenas para as mensagens do usuário",
+        "Porque manuais longos, de muitas páginas, não podem ser guardados no cache",
+        "Porque o cache só funciona quando a resposta é pedida com streaming ligado",
+        "Porque o cache vale apenas para as mensagens do usuário, e nunca para as instruções de sistema",
         "Porque o começo do pedido muda a cada chamada, e o cache exige um começo idêntico"
       ],
       "correta": 3,
@@ -100,10 +100,10 @@
       "aula": "m07-a8",
       "pergunta": "Um modelo custa um quarto do preço de outro por chamada, mas erra com frequência e a tarefa precisa ser refeita várias vezes. Qual é a comparação justa entre os dois?",
       "opcoes": [
-        "O preço por milhão de tokens de entrada",
+        "O preço por milhão de tokens de entrada de cada um",
         "O custo por tarefa concluída, contando as tentativas",
-        "O tamanho da janela de contexto",
-        "O tempo até o primeiro token"
+        "O tamanho da janela de contexto que cada um oferece",
+        "O tempo até o primeiro token aparecer na resposta"
       ],
       "correta": 1,
       "explicacao": "O que importa é quanto custa resolver a tarefa. Um modelo barato que exige várias tentativas pode sair mais caro do que um que acerta de primeira."
@@ -114,7 +114,7 @@
       "pergunta": "Qual prática mais facilita a troca de modelo ou de fornecedor no futuro?",
       "opcoes": [
         "Concentrar a chamada ao modelo em uma única função e manter casos de teste",
-        "Escrever o nome do modelo em cada arquivo, para ficar fácil de achar",
+        "Escrever o nome do modelo em cada arquivo do projeto, para ficar fácil de achar depois",
         "Usar sempre o maior modelo disponível",
         "Evitar instruções de sistema, que mudam de um fornecedor para outro"
       ],

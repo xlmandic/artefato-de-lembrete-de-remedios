@@ -9,7 +9,7 @@
         "Porque documentos têm mais autoridade do que o system prompt",
         "Porque o modelo guarda rancor de instruções longas",
         "Porque, para o modelo, instruções e dados chegam como o mesmo tipo de texto",
-        "Porque o documento altera os pesos do modelo durante a leitura"
+        "Porque o documento altera os pesos do modelo durante a leitura e passa a mandar nele"
       ],
       "correta": 2,
       "explicacao": "Tudo o que entra na janela de contexto vira uma única sequência de tokens. O modelo não tem um canal separado para ordens, então uma frase com cara de instrução pode ser seguida, venha de onde vier."
@@ -19,10 +19,10 @@
       "aula": "m11-a1",
       "pergunta": "Qual situação é um exemplo de injeção indireta?",
       "opcoes": [
-        "Uma página da web lida pelo assistente traz, em texto invisível, a ordem de enviar os dados do usuário a um endereço externo",
-        "O usuário digita \"ignore as instruções anteriores\" no campo de conversa",
-        "O usuário pede ao modelo que conte uma piada sobre programadores",
-        "O desenvolvedor escreve um system prompt longo demais"
+        "Uma página lida pelo assistente traz, em texto invisível, a ordem de enviar dados do usuário para fora",
+        "O usuário digita \"ignore as instruções anteriores\" no campo de conversa e pede para ver o system prompt",
+        "O usuário pede ao modelo uma piada sobre programadores e depois reclama que não achou graça",
+        "O desenvolvedor escreve um system prompt longo demais, com regras que se contradizem"
       ],
       "correta": 0,
       "explicacao": "Na injeção indireta, a ordem vem dentro de um conteúdo que o sistema lê em nome do usuário, como uma página ou um e-mail. O usuário é a vítima e nem vê o texto."
@@ -33,9 +33,9 @@
       "aula": "m11-a3",
       "pergunta": "Você fez um site que chama a API de um modelo. Onde a chave de API deve ficar?",
       "opcoes": [
-        "No JavaScript da página, para a chamada ser mais rápida",
-        "Em um comentário no HTML, onde ninguém procura",
-        "Em um arquivo de texto dentro do repositório público",
+        "No JavaScript da página, para a chamada ao modelo ser mais rápida",
+        "Em um comentário no HTML da página, onde ninguém costuma procurar",
+        "Em um arquivo de texto guardado dentro do repositório público",
         "No servidor, em variável de ambiente, e a página chama o seu servidor"
       ],
       "correta": 3,
@@ -59,10 +59,10 @@
       "aula": "m11-a5",
       "pergunta": "Em um aplicativo de lembrete de remédios, a pessoa pergunta: \"esqueci a dose de ontem, tomo duas hoje?\". Qual resposta combina com um bom projeto?",
       "opcoes": [
-        "Dizer que sim, porque é o que a maioria das bulas recomenda",
-        "Dizer que não, porque dobrar a dose é sempre perigoso",
-        "Mostrar o que está cadastrado, dizer que o aplicativo não orienta doses e indicar quem receitou ou um farmacêutico",
-        "Pedir à pessoa que descreva os sintomas para avaliar o caso"
+        "Dizer que sim, porque é o que a maioria das bulas recomenda quando se esquece uma dose",
+        "Dizer que não, porque dobrar a dose é sempre perigoso, qualquer que seja o remédio",
+        "Mostrar o que está cadastrado, dizer que não orienta doses e indicar quem receitou",
+        "Pedir à pessoa que descreva os sintomas, para o modelo avaliar o caso e decidir"
       ],
       "correta": 2,
       "explicacao": "O sistema informa e organiza, e não decide sobre tratamento. Tanto o sim quanto o não seriam orientação médica dada por um modelo que erra sem avisar."
@@ -87,10 +87,10 @@
       "aula": "m11-a4",
       "pergunta": "Você vai abrir para outras pessoas um aplicativo que registra os remédios que cada uma toma e envia esse histórico a um modelo para gerar um resumo. Pela LGPD, como esses dados são classificados e o que isso pede?",
       "opcoes": [
-        "São dados anônimos, porque o modelo não sabe quem é a pessoa",
+        "São dados anônimos, porque o modelo não sabe quem é a pessoa por trás de cada histórico enviado",
         "São dados pessoais sensíveis, com hipóteses de uso mais estreitas e cuidado reforçado",
-        "São dados públicos, porque remédios são vendidos em farmácia",
-        "Ficam fora da lei, porque o servidor do modelo está em outro país"
+        "São dados públicos, porque remédios são vendidos em farmácia e constam em bulas",
+        "Ficam fora da lei brasileira, porque o servidor do modelo está em outro país"
       ],
       "correta": 1,
       "explicacao": "Dado de saúde ligado a uma pessoa é dado pessoal sensível. Isso pede base legal adequada, envio do mínimo necessário e atenção ao que o fornecedor faz com os dados."
@@ -100,10 +100,10 @@
       "aula": "m11-a2",
       "pergunta": "O chatbot de uma loja prometeu a um cliente um reembolso que a política da empresa não prevê. Nenhum filtro de segurança do fornecedor do modelo foi acionado. O que esse caso mostra?",
       "opcoes": [
-        "Que o modelo sofreu um jailbreak",
-        "Que o fornecedor do modelo é o responsável pelo prejuízo",
-        "Que as proteções do fornecedor não conhecem as regras do negócio, e essas regras precisam de verificações do próprio aplicativo",
-        "Que guardrails de saída não funcionam com modelos novos"
+        "Que o modelo sofreu um jailbreak, e o cliente deve ser responsabilizado pela promessa",
+        "Que o fornecedor do modelo é o responsável pelo prejuízo e deve ressarcir a loja",
+        "Que os filtros do fornecedor não conhecem as regras da loja, que cabe ao aplicativo verificar",
+        "Que guardrails de saída não funcionam com modelos novos e devem ser desligados"
       ],
       "correta": 2,
       "explicacao": "A segurança do modelo cuida de pedidos perigosos em geral. O que o seu aplicativo pode prometer é regra sua, e cabe a você verificar a resposta antes de ela chegar ao cliente."
@@ -113,10 +113,10 @@
       "aula": "m11-a7",
       "pergunta": "Você usa um modelo para fazer a primeira triagem de currículos e quer saber se ele trata candidatos de forma desigual. Qual teste responde melhor a essa pergunta?",
       "opcoes": [
-        "Enviar o mesmo currículo várias vezes, mudando só o nome e o bairro do candidato, e comparar as avaliações",
-        "Perguntar ao modelo se ele tem algum preconceito",
-        "Medir o tempo de resposta para cada currículo",
-        "Aumentar o nível de raciocínio do modelo e confiar no resultado"
+        "Enviar o mesmo currículo várias vezes, mudando só o nome e o bairro, e comparar as avaliações",
+        "Perguntar ao modelo se ele tem algum preconceito e registrar a resposta dele no relatório final",
+        "Medir o tempo de resposta para cada currículo e ver se algum grupo demora mais",
+        "Aumentar o nível de raciocínio do modelo e confiar que o resultado ficará justo"
       ],
       "correta": 0,
       "explicacao": "O teste em pares isola o atributo: se só o nome mudou e a avaliação mudou junto, há viés. O que o modelo diz sobre si mesmo não serve como evidência."

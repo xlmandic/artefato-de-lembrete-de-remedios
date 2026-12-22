@@ -6,10 +6,10 @@
       "aula": "m05-a1",
       "pergunta": "Você pede \"faça uma tabela de preços dos meus produtos\" e recebe uma tabela genérica, com itens que você não vende. Qual é a causa mais provável?",
       "opcoes": [
-        "O modelo não foi treinado para montar tabelas",
+        "O modelo não foi treinado para montar tabelas de preços de lojas pequenas",
         "O pedido deixou decisões em aberto e o modelo completou com o que é mais comum",
-        "O pedido deveria ter sido escrito em inglês",
-        "O aplicativo estava com a memória desligada"
+        "O pedido deveria ter sido escrito em inglês, a língua em que o modelo foi treinado",
+        "O aplicativo estava sem acesso à internet para pesquisar os seus produtos"
       ],
       "correta": 1,
       "explicacao": "O modelo só conhece o que está escrito na conversa. Quando falta informação, ele não pergunta: preenche com o padrão mais comum, e a resposta sai genérica."
@@ -19,10 +19,10 @@
       "aula": "m05-a2",
       "pergunta": "Qual destes trechos de um pedido é um critério de pronto?",
       "opcoes": [
-        "\"Você é um especialista em vendas no varejo.\"",
-        "\"A lista de preços está entre as marcas <precos>.\"",
+        "\"Você é um especialista em vendas no varejo, com vinte anos de experiência.\"",
+        "\"A lista de preços atual e a nova estão entre as marcas <precos>.\"",
         "\"Pronto quando um cliente entender, em uma leitura, o que muda e quando.\"",
-        "\"Escreva em tom de conversa, sem emoji.\""
+        "\"Escreva em tom de conversa, sem emoji, em uma mensagem de até 90 palavras.\""
       ],
       "correta": 2,
       "explicacao": "O critério de pronto diz como o resultado será julgado. As outras opções são papel, material e formato."
@@ -34,9 +34,9 @@
       "pergunta": "Para que servem marcas como `<email>` e `</email>` em volta de um texto colado no pedido?",
       "opcoes": [
         "Para mostrar onde o material começa e termina, separado das instruções",
-        "Para o modelo responder em formato HTML",
-        "Para o pedido gastar menos tokens",
-        "Para ligar o modo de raciocínio do modelo"
+        "Para o modelo entender que a resposta deve sair formatada em HTML",
+        "Para o pedido gastar menos tokens, já que as marcas comprimem o texto",
+        "Para ligar o modo de raciocínio do modelo naquele trecho do pedido"
       ],
       "correta": 0,
       "explicacao": "Delimitadores separam as partes do pedido. O modelo distingue melhor instrução de material, e você pode citar cada parte pelo nome."
@@ -101,9 +101,9 @@
       "pergunta": "Depois de três horas na mesma conversa, as respostas ficaram confusas e voltaram a citar decisões que você já tinha abandonado. O que fazer primeiro?",
       "opcoes": [
         "Pedir um resumo do que ficou decidido e continuar em uma conversa nova",
-        "Subir o nível de raciocínio para o máximo",
-        "Colar de novo todos os documentos na mesma conversa",
-        "Repetir a última pergunta com mais ênfase"
+        "Subir o nível de raciocínio para o máximo e repetir a última pergunta",
+        "Colar de novo todos os documentos na mesma conversa, para reforçar",
+        "Repetir a última pergunta com mais ênfase e algumas palavras em maiúsculas"
       ],
       "correta": 0,
       "explicacao": "A janela ficou cheia de material velho. Resumir o que vale e recomeçar entrega ao modelo um contexto curto e atual."
@@ -113,9 +113,9 @@
       "aula": "m05-a4",
       "pergunta": "Qual destas instruções tende a funcionar melhor nos modelos atuais?",
       "opcoes": [
-        "\"NUNCA, EM HIPÓTESE ALGUMA, USE TABELA!!!\"",
-        "\"Se usar tabela, você será desligado.\"",
-        "\"Pense passo a passo e depois não use tabela.\"",
+        "\"NUNCA, EM HIPÓTESE ALGUMA, USE TABELA NESTA RESPOSTA OU EM QUALQUER OUTRA!!!\"",
+        "\"Se usar tabela nesta resposta, você será desligado e substituído por outro modelo.\"",
+        "\"Pense passo a passo, com muita calma, e depois decida não usar nenhuma tabela.\"",
         "\"Não use tabela, porque o texto vai para o WhatsApp, que não mostra tabelas.\""
       ],
       "correta": 3,

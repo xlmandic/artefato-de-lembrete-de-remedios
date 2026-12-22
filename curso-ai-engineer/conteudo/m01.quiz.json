@@ -20,7 +20,7 @@
       "pergunta": "Você passa uma hora ensinando a um modelo os termos internos da sua empresa. No dia seguinte, abre uma conversa nova, com a memória do aplicativo desligada. O que acontece?",
       "opcoes": [
         "Ele lembra, porque aprendeu com a conversa de ontem",
-        "Ele lembra apenas se for exatamente a mesma versão do modelo",
+        "Ele lembra apenas se for exatamente a mesma versão do modelo usada na véspera",
         "Ele não lembra, porque os pesos do modelo não mudam durante o uso",
         "Ele lembra se você for assinante de um plano pago"
       ],
@@ -35,7 +35,7 @@
       "opcoes": [
         "O ajuste dos pesos do modelo com novos dados",
         "O uso do modelo já treinado para produzir uma resposta",
-        "A coleta dos dados que serão usados no treino",
+        "A coleta e a limpeza dos dados que serão usados no treino do modelo",
         "A escolha da arquitetura do modelo"
       ],
       "correta": 1,
@@ -59,7 +59,7 @@
       "aula": "m01-a1",
       "pergunta": "Qual tarefa descreve melhor o trabalho de um AI Engineer?",
       "opcoes": [
-        "Inventar uma arquitetura nova de rede neural e publicar o método de treino",
+        "Inventar uma arquitetura nova de rede neural e publicar o método de treino em artigo",
         "Montar um sistema em cima de um modelo pronto, com instruções, contexto e testes",
         "Coletar e rotular milhões de imagens para treinar um modelo do zero",
         "Projetar e fabricar os chips usados nos centros de dados de treino"
@@ -73,7 +73,7 @@
       "pergunta": "Por que um LLM pode errar de formas que um programa tradicional não erraria?",
       "opcoes": [
         "Porque aprendeu padrões em exemplos, em vez de seguir regras escritas",
-        "Porque roda em computadores mais lentos que os de um programa comum",
+        "Porque roda em computadores mais lentos que os de um programa comum de escritório",
         "Porque foi programado para errar de vez em quando e parecer humano",
         "Porque só entende bem o inglês e traduz mal as outras línguas"
       ],
@@ -88,7 +88,7 @@
       "pergunta": "O que é a data de corte (knowledge cutoff) de um modelo?",
       "opcoes": [
         "O dia em que o modelo deixa de funcionar",
-        "O limite de mensagens por dia de um plano",
+        "O limite de mensagens por dia que cada plano do aplicativo oferece",
         "A data até a qual vão os dados usados no treino",
         "A data em que o aplicativo foi lançado"
       ],
@@ -116,7 +116,7 @@
         "Porque a API entrega uma versão mais fraca e mais antiga do modelo",
         "Porque a data vinha do aplicativo, e na API quem monta o contexto é você",
         "Porque a API é mais lenta e o relógio do modelo fica atrasado",
-        "Porque os modelos só conseguem informar a data em conversas em inglês"
+        "Porque os modelos só conseguem informar a data certa em conversas feitas em inglês"
       ],
       "correta": 1,
       "explicacao": "O modelo não tem relógio. No aplicativo, a data vem escrita nas instruções que a empresa envia junto com a conversa. Pela API, você decide o que entra."

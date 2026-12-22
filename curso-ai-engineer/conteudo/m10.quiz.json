@@ -61,7 +61,7 @@
       "opcoes": [
         "Trocar imediatamente para o modelo mais caro",
         "Ler os casos que falharam e agrupá-los por causa",
-        "Reescrever o prompt inteiro, começando do zero",
+        "Reescrever o prompt inteiro, começando do zero, e rodar de novo",
         "Apagar os casos que falharam para a nota subir"
       ],
       "correta": 1,
@@ -73,7 +73,7 @@
       "pergunta": "Um agente recebeu a tarefa de gerar um arquivo de relatório e respondeu \"relatório criado com sucesso\". Como avaliar se a tarefa foi concluída?",
       "opcoes": [
         "Aceitar a mensagem final do agente",
-        "Pedir ao próprio agente para confirmar que criou",
+        "Pedir ao próprio agente para confirmar que criou o arquivo pedido",
         "Verificar se o arquivo existe e tem o conteúdo esperado",
         "Contar quantos passos ele deu"
       ],
@@ -101,7 +101,7 @@
       "pergunta": "O seu modelo juiz dá nota alta para respostas longas e bem escritas, mesmo quando elas estão erradas. O que fazer?",
       "opcoes": [
         "Calibrar o juiz com notas humanas e exemplos de respostas reprovadas",
-        "Aumentar a escala para notas de 1 a 100, que são mais precisas",
+        "Aumentar a escala para notas de 1 a 100, que são mais precisas e mais fáceis de comparar",
         "Pedir ao juiz que seja mais simpático com as respostas curtas",
         "Remover os critérios da rubrica e pedir só uma nota geral"
       ],
