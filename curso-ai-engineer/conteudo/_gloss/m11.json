@@ -1,0 +1,18 @@
+[
+  { "termo": "Prompt injection", "en": "prompt injection", "def": "Ataque em que um texto faz o modelo seguir instruções de quem não deveria mandar nele. Funciona porque, para o modelo, instrução e dado são o mesmo tipo de texto.", "aula": "m11-a1" },
+  { "termo": "Injeção indireta", "en": "indirect prompt injection", "def": "Prompt injection que chega escondida em um conteúdo lido pelo sistema, como um e-mail, uma página da web ou um documento.", "aula": "m11-a1" },
+  { "termo": "Jailbreak", "en": "jailbreak", "def": "Tentativa de convencer o modelo a ignorar as regras de segurança que vêm do treino e do fornecedor.", "aula": "m11-a2" },
+  { "termo": "Guardrail", "en": "guardrail", "def": "Verificação automática colocada antes ou depois da chamada ao modelo para barrar entradas ou saídas indevidas.", "aula": "m11-a2" },
+  { "termo": "Defesa em camadas", "en": "defense in depth", "def": "Estratégia de empilhar várias proteções independentes, de modo que a falha de uma seja coberta por outra.", "aula": "m11-a2" },
+  { "termo": "Rotação de chaves", "en": "key rotation", "def": "Troca de uma chave de API por outra nova, com o desligamento da antiga, feita de tempos em tempos ou depois de um vazamento.", "aula": "m11-a3" },
+  { "termo": "Varredura de segredos", "en": "secret scanning", "def": "Busca automática por chaves e senhas dentro do código e do histórico de um repositório.", "aula": "m11-a3" },
+  { "termo": "LGPD", "en": "Brazilian General Data Protection Law", "def": "Lei Geral de Proteção de Dados Pessoais (Lei 13.709/2018), que define como dados de pessoas podem ser coletados, usados e guardados no Brasil. A fiscalização cabe à ANPD.", "aula": "m11-a4" },
+  { "termo": "Dado pessoal sensível", "en": "sensitive personal data", "def": "Categoria de dado pessoal com proteção reforçada na LGPD, que inclui saúde, biometria, genética, origem racial ou étnica, religião, opinião política e vida sexual.", "aula": "m11-a4" },
+  { "termo": "Controlador e operador", "en": "controller, processor", "def": "Na LGPD, controlador é quem decide o que fazer com os dados pessoais, e operador é quem os trata a mando do controlador.", "aula": "m11-a4" },
+  { "termo": "Pseudonimização", "en": "pseudonymization", "def": "Troca dos identificadores de uma pessoa por códigos antes de usar os dados. Quando não há mais como voltar à pessoa, fala-se em anonimização.", "aula": "m11-a4" },
+  { "termo": "Humano no circuito", "en": "human in the loop", "def": "Desenho em que uma pessoa revisa ou aprova a saída do sistema antes que ela produza efeito.", "aula": "m11-a5" },
+  { "termo": "Menor privilégio", "en": "least privilege", "def": "Princípio de dar a cada parte do sistema só a permissão necessária para a tarefa, pelo tempo necessário.", "aula": "m11-a6" },
+  { "termo": "Sandbox", "en": "sandbox", "def": "Ambiente isolado em que código ou comandos rodam sem alcançar os arquivos e a rede do resto do sistema.", "aula": "m11-a6" },
+  { "termo": "Viés", "en": "bias", "def": "Desvio sistemático nas respostas de um modelo que favorece ou prejudica um grupo de pessoas.", "aula": "m11-a7" },
+  { "termo": "Alinhamento", "en": "alignment", "def": "Trabalho de fazer um sistema de IA buscar de fato o que as pessoas querem, inclusive em situações não previstas.", "aula": "m11-a8" }
+]

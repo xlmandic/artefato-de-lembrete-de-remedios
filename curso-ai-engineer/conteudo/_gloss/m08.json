@@ -1,0 +1,19 @@
+[
+  { "termo": "RAG", "en": "retrieval-augmented generation", "def": "Desenho em que um programa busca os trechos relevantes dos seus documentos e os coloca no prompt antes de o modelo responder. O modelo não é treinado de novo.", "aula": "m08-a1" },
+  { "termo": "Recuperação", "en": "retrieval", "def": "A etapa de busca de um RAG: encontrar, no acervo, os trechos que têm a ver com a pergunta.", "aula": "m08-a1" },
+  { "termo": "Busca por palavra", "en": "keyword search", "def": "Busca que compara as letras da pergunta com as do texto. Boa para códigos e nomes exatos, fraca com sinônimos.", "aula": "m08-a2" },
+  { "termo": "Busca semântica", "en": "semantic search", "def": "Busca por proximidade de significado, feita comparando os vetores da pergunta e dos trechos.", "aula": "m08-a2" },
+  { "termo": "Modelo de embeddings", "en": "embedding model", "def": "Modelo que transforma um texto em um vetor. É uma peça separada do modelo que escreve a resposta.", "aula": "m08-a2" },
+  { "termo": "Similaridade do cosseno", "en": "cosine similarity", "def": "Medida de proximidade entre dois vetores. Perto de 1 quando os textos têm sentido parecido, perto de 0 quando não têm relação.", "aula": "m08-a2" },
+  { "termo": "Indexação", "en": "indexing", "def": "Preparação dos documentos para a busca: fatiar, gerar o vetor de cada pedaço e guardar tudo.", "aula": "m08-a3" },
+  { "termo": "Top-k", "en": "top-k", "def": "Os k resultados mais parecidos que a busca devolve. Em RAG, k costuma ficar entre 3 e 10.", "aula": "m08-a3" },
+  { "termo": "Chunk", "en": "chunk", "def": "Pedaço de um documento, de poucos parágrafos, que é indexado e recuperado como uma unidade.", "aula": "m08-a4" },
+  { "termo": "Chunking", "en": "chunking", "def": "O modo de fatiar os documentos em pedaços. Seguir a estrutura do texto dá resultado melhor do que cortar por tamanho fixo.", "aula": "m08-a4" },
+  { "termo": "Sobreposição", "en": "overlap", "def": "Repetição de uma ou duas frases entre pedaços vizinhos, para não perder uma ideia cortada na fronteira.", "aula": "m08-a4" },
+  { "termo": "Metadados", "en": "metadata", "def": "Dados sobre um pedaço, como arquivo de origem, seção e data. Servem para filtrar a busca, citar a fonte e investigar erros.", "aula": "m08-a4" },
+  { "termo": "Banco vetorial", "en": "vector database", "def": "Banco que guarda vetores e encontra depressa os mais próximos de um vetor dado.", "aula": "m08-a5" },
+  { "termo": "Busca híbrida", "en": "hybrid search", "def": "Combinação da busca por palavra com a busca semântica, para acertar tanto termos exatos quanto sinônimos.", "aula": "m08-a5" },
+  { "termo": "Reranking", "en": "reranking", "def": "Segunda etapa da busca, em que um modelo lê a pergunta com cada candidato e reordena a lista pela relevância.", "aula": "m08-a5" },
+  { "termo": "Ancoragem", "en": "grounding", "def": "Prender a resposta do modelo a uma fonte fornecida, com citação, em vez de deixá-la vir da memória do treino.", "aula": "m08-a6" },
+  { "termo": "Recall em k", "en": "recall@k", "def": "Medida da busca: em quantas perguntas de teste o trecho correto apareceu entre os k recuperados.", "aula": "m08-a8" }
+]

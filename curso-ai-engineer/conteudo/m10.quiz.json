@@ -1,0 +1,125 @@
+{
+  "quiz": [
+    {
+      "id": "m10-q1",
+      "diag": true,
+      "aula": "m10-a1",
+      "pergunta": "Você mudou o prompt, testou três perguntas e as respostas ficaram melhores. Por que isso ainda não basta para publicar?",
+      "opcoes": [
+        "Porque três perguntas não mostram o que a mudança quebrou",
+        "Porque prompts só podem ser alterados uma vez por semana",
+        "Porque o modelo precisa ser treinado de novo depois de cada mudança",
+        "Porque respostas melhores sempre custam mais caro"
+      ],
+      "correta": 0,
+      "explicacao": "Uma mudança no prompt pode consertar um caso e estragar outro. Só um conjunto de casos guardados, rodado antes e depois, mostra os dois lados."
+    },
+    {
+      "id": "m10-q2",
+      "diag": true,
+      "aula": "m10-a3",
+      "pergunta": "Qual corretor é o mais indicado para conferir se a saída é um JSON válido com o campo `preco` preenchido?",
+      "opcoes": [
+        "Uma pessoa lendo cada resposta",
+        "Um modelo juiz com uma rubrica de dez critérios",
+        "Um corretor por código",
+        "Nenhum, porque formato não se avalia"
+      ],
+      "correta": 2,
+      "explicacao": "Formato e presença de campo são conferências mecânicas. Algumas linhas de código fazem isso sem custo e sem variação, e deixam o modelo juiz para o que exige leitura."
+    },
+    {
+      "id": "m10-q3",
+      "aula": "m10-a2",
+      "pergunta": "De onde devem vir os primeiros casos de um conjunto de testes?",
+      "opcoes": [
+        "Só de perguntas fáceis, para a nota começar alta",
+        "De perguntas reais, casos difíceis e erros já vistos",
+        "Só de perguntas inventadas por um modelo de linguagem",
+        "De uma lista pública de perguntas de outra empresa"
+      ],
+      "correta": 1,
+      "explicacao": "Um bom conjunto se parece com o uso real e inclui o que costuma dar problema. Cada erro encontrado vira um caso, para não voltar escondido."
+    },
+    {
+      "id": "m10-q4",
+      "aula": "m10-a4",
+      "pergunta": "Qual combinação torna um modelo juiz mais confiável?",
+      "opcoes": [
+        "Uma pergunta geral, como \"a resposta está boa?\", e nota de 1 a 10",
+        "A nota primeiro e a justificativa depois, sem exemplos",
+        "O mesmo modelo e o mesmo prompt que geraram a resposta",
+        "Critérios observáveis, escala curta e justificativa antes da nota"
+      ],
+      "correta": 3,
+      "explicacao": "Critérios que dá para verificar lendo, uma escala de poucos pontos e o raciocínio escrito antes do número deixam a correção mais consistente. Depois, compare com notas humanas para calibrar."
+    },
+    {
+      "id": "m10-q5",
+      "aula": "m10-a6",
+      "pergunta": "Você rodou o eval e a nota foi 70%. Qual é o próximo passo mais útil?",
+      "opcoes": [
+        "Trocar imediatamente para o modelo mais caro",
+        "Ler os casos que falharam e agrupá-los por causa",
+        "Reescrever o prompt inteiro, começando do zero, e rodar de novo",
+        "Apagar os casos que falharam para a nota subir"
+      ],
+      "correta": 1,
+      "explicacao": "O número diz quanto, e não por quê. Ler as falhas e juntá-las por causa mostra qual conserto ataca o maior grupo de erros."
+    },
+    {
+      "id": "m10-q6",
+      "aula": "m10-a5",
+      "pergunta": "Um agente recebeu a tarefa de gerar um arquivo de relatório e respondeu \"relatório criado com sucesso\". Como avaliar se a tarefa foi concluída?",
+      "opcoes": [
+        "Aceitar a mensagem final do agente",
+        "Pedir ao próprio agente para confirmar que criou o arquivo pedido",
+        "Verificar se o arquivo existe e tem o conteúdo esperado",
+        "Contar quantos passos ele deu"
+      ],
+      "correta": 2,
+      "explicacao": "Em agentes, confere-se o estado final do mundo, e não a palavra do agente. Ele pode afirmar que concluiu sem ter concluído."
+    }
+  ],
+  "prova": [
+    {
+      "id": "m10-p1",
+      "aula": "m10-a2",
+      "pergunta": "Você ajusta um prompt olhando sempre os mesmos 30 casos, até a nota chegar a 100%. Em produção, a qualidade continua ruim. O que explica isso?",
+      "opcoes": [
+        "Trinta casos são demais e confundem o modelo",
+        "O corretor por código não funciona em produção",
+        "O modelo esqueceu o prompt depois de publicado",
+        "O prompt ficou ajustado demais àqueles 30 casos"
+      ],
+      "correta": 3,
+      "explicacao": "Ajustar olhando sempre os mesmos casos é decorar a prova. Um conjunto reservado, que não participa dos ajustes, mostra se a melhora vale para perguntas novas."
+    },
+    {
+      "id": "m10-p2",
+      "aula": "m10-a4",
+      "pergunta": "O seu modelo juiz dá nota alta para respostas longas e bem escritas, mesmo quando elas estão erradas. O que fazer?",
+      "opcoes": [
+        "Calibrar o juiz com notas humanas e exemplos de respostas reprovadas",
+        "Aumentar a escala para notas de 1 a 100, que são mais precisas e mais fáceis de comparar",
+        "Pedir ao juiz que seja mais simpático com as respostas curtas",
+        "Remover os critérios da rubrica e pedir só uma nota geral"
+      ],
+      "correta": 0,
+      "explicacao": "O viés por tamanho se corrige com calibração: notas humanas como referência, critérios que olham o conteúdo e exemplos que mostram ao juiz que texto bonito e errado deve ser reprovado."
+    },
+    {
+      "id": "m10-p3",
+      "aula": "m10-a7",
+      "pergunta": "Um usuário reclama de uma resposta errada que o seu aplicativo com RAG deu ontem. O que precisa existir para você conseguir investigar?",
+      "opcoes": [
+        "Uma versão mais nova do modelo, para repetir a pergunta",
+        "O registro daquela chamada, com entrada, saída e trechos recuperados",
+        "Uma cópia de todas as conversas de todos os usuários, sem prazo para apagar",
+        "A nota média que o eval registrou no mês passado"
+      ],
+      "correta": 1,
+      "explicacao": "Sem o registro do pedido, não dá para reproduzir o erro nem saber se ele nasceu na busca ou na geração. Guarde o necessário para investigar, com cuidado com os dados pessoais."
+    }
+  ]
+}

@@ -1,0 +1,709 @@
+{
+  "titulo": "Do zero a AI Engineer",
+  "versao": 1,
+  "nota_minima": 0.7,
+  "modulos": [
+    {
+      "id": "m01",
+      "titulo": "O mapa",
+      "subtitulo": "O que é IA e onde você está nessa história",
+      "resumo": "O que é IA, o que faz um AI Engineer e os três conceitos que organizam todo o resto.",
+      "objetivos": [
+        "Explicar a diferença entre IA, machine learning, deep learning e IA generativa",
+        "Separar modelo, treino e inferência",
+        "Dizer o que é do modelo e o que é do aplicativo",
+        "Descrever o trabalho de um AI Engineer"
+      ],
+      "pratica_min": 30,
+      "aulas": [
+        {
+          "id": "m01-a1",
+          "titulo": "O que faz um AI Engineer",
+          "min": 4
+        },
+        {
+          "id": "m01-a2",
+          "titulo": "IA, machine learning, deep learning e IA generativa",
+          "min": 4
+        },
+        {
+          "id": "m01-a3",
+          "titulo": "De regras escritas a modelos que aprendem",
+          "min": 4
+        },
+        {
+          "id": "m01-a4",
+          "titulo": "Modelo, treino e inferência",
+          "min": 4
+        },
+        {
+          "id": "m01-a5",
+          "titulo": "O modelo não é o aplicativo",
+          "min": 6
+        },
+        {
+          "id": "m01-a6",
+          "titulo": "Como estudar este curso",
+          "min": 4
+        }
+      ]
+    },
+    {
+      "id": "m02",
+      "titulo": "Como uma máquina aprende",
+      "subtitulo": "Redes neurais sem matemática pesada",
+      "resumo": "Pesos, erro e ajuste: o mecanismo por trás de toda rede neural.",
+      "objetivos": [
+        "Explicar o que são pesos e parâmetros",
+        "Descrever o ciclo de prever, medir o erro e ajustar",
+        "Reconhecer overfitting e por que se separa treino de teste",
+        "Diferenciar os tipos de aprendizado"
+      ],
+      "pratica_min": 40,
+      "aulas": [
+        {
+          "id": "m02-a1",
+          "titulo": "Aprender é ajustar uma função",
+          "min": 5
+        },
+        {
+          "id": "m02-a2",
+          "titulo": "O neurônio artificial e a rede",
+          "min": 4
+        },
+        {
+          "id": "m02-a3",
+          "titulo": "Errar, medir e corrigir",
+          "min": 8
+        },
+        {
+          "id": "m02-a4",
+          "titulo": "Decorar não é aprender",
+          "min": 4
+        },
+        {
+          "id": "m02-a5",
+          "titulo": "Os jeitos de aprender",
+          "min": 5
+        },
+        {
+          "id": "m02-a6",
+          "titulo": "Parâmetros, dados e GPUs",
+          "min": 5
+        }
+      ]
+    },
+    {
+      "id": "m03",
+      "titulo": "Por dentro de um LLM",
+      "subtitulo": "Tokens, atenção e a previsão do próximo pedaço",
+      "resumo": "Tokens, embeddings, atenção e a previsão do próximo token: como uma resposta nasce.",
+      "objetivos": [
+        "Estimar tokens e entender por que eles importam",
+        "Explicar embeddings e atenção com as suas palavras",
+        "Entender por que a mesma pergunta dá respostas diferentes",
+        "Explicar janela de contexto, data de corte e alucinação"
+      ],
+      "pratica_min": 60,
+      "aulas": [
+        {
+          "id": "m03-a1",
+          "titulo": "Tudo vira token",
+          "min": 8
+        },
+        {
+          "id": "m03-a2",
+          "titulo": "Embeddings: significado em coordenadas",
+          "min": 7
+        },
+        {
+          "id": "m03-a3",
+          "titulo": "O Transformer e a atenção",
+          "min": 5
+        },
+        {
+          "id": "m03-a4",
+          "titulo": "Uma resposta nasce token a token",
+          "min": 8
+        },
+        {
+          "id": "m03-a5",
+          "titulo": "Como um LLM é treinado",
+          "min": 5
+        },
+        {
+          "id": "m03-a6",
+          "titulo": "A janela de contexto e a falsa memória",
+          "min": 8
+        },
+        {
+          "id": "m03-a7",
+          "titulo": "Por que o modelo inventa",
+          "min": 5
+        },
+        {
+          "id": "m03-a8",
+          "titulo": "Modelos que pensam antes de responder",
+          "min": 4
+        }
+      ]
+    },
+    {
+      "id": "m04",
+      "titulo": "O ecossistema",
+      "subtitulo": "Modelos, empresas e como escolher",
+      "resumo": "Quem faz os modelos, como eles se diferenciam e como escolher um para cada tarefa.",
+      "objetivos": [
+        "Situar os principais laboratórios e famílias de modelos",
+        "Comparar modelos fechados, abertos e locais",
+        "Ler a ficha de um modelo: contexto, preço e velocidade",
+        "Desconfiar de benchmark e de manchete"
+      ],
+      "pratica_min": 45,
+      "aulas": [
+        {
+          "id": "m04-a1",
+          "titulo": "Quem é quem: laboratórios e famílias de modelos",
+          "min": 4
+        },
+        {
+          "id": "m04-a2",
+          "titulo": "Fechado, aberto e local",
+          "min": 5
+        },
+        {
+          "id": "m04-a3",
+          "titulo": "A escada de modelos: tamanho, velocidade e preço",
+          "min": 5
+        },
+        {
+          "id": "m04-a4",
+          "titulo": "Multimodal: texto, imagem, áudio e vídeo",
+          "min": 5
+        },
+        {
+          "id": "m04-a5",
+          "titulo": "Chat, API e agente: três portas de entrada",
+          "min": 5
+        },
+        {
+          "id": "m04-a6",
+          "titulo": "Benchmarks, hype e como ler notícia de IA",
+          "min": 4
+        }
+      ]
+    },
+    {
+      "id": "m05",
+      "titulo": "Prompting de verdade",
+      "subtitulo": "Como pedir para receber o que você quer",
+      "resumo": "Como montar um pedido que funciona e melhora a cada versão.",
+      "objetivos": [
+        "Escrever prompts com objetivo, contexto, exemplos e formato",
+        "Usar system prompt e instruções permanentes",
+        "Dividir tarefas grandes em etapas",
+        "Testar e versionar prompts como um engenheiro"
+      ],
+      "pratica_min": 60,
+      "aulas": [
+        {
+          "id": "m05-a1",
+          "titulo": "O modelo só sabe o que está na janela",
+          "min": 3
+        },
+        {
+          "id": "m05-a2",
+          "titulo": "A anatomia de um bom pedido",
+          "min": 7
+        },
+        {
+          "id": "m05-a3",
+          "titulo": "Exemplos e formato de saída",
+          "min": 4
+        },
+        {
+          "id": "m05-a4",
+          "titulo": "System prompt, papéis e instruções permanentes",
+          "min": 4
+        },
+        {
+          "id": "m05-a5",
+          "titulo": "Tarefas grandes: dividir, encadear e deixar pensar",
+          "min": 4
+        },
+        {
+          "id": "m05-a6",
+          "titulo": "Iterar como engenheiro",
+          "min": 4
+        },
+        {
+          "id": "m05-a7",
+          "titulo": "Engenharia de contexto",
+          "min": 4
+        }
+      ]
+    },
+    {
+      "id": "m06",
+      "titulo": "A caixa de ferramentas do dev",
+      "subtitulo": "O que quase todo autodidata pula",
+      "resumo": "Terminal, HTTP, JSON, API, Git e segredos: a base que sustenta qualquer app.",
+      "objetivos": [
+        "Navegar por arquivos e rodar comandos no terminal",
+        "Ler uma requisição HTTP e um JSON",
+        "Guardar chaves de API do jeito certo",
+        "Usar Git e GitHub com segurança",
+        "Ler um trecho de Python ou JavaScript e entender o que ele faz"
+      ],
+      "pratica_min": 90,
+      "aulas": [
+        {
+          "id": "m06-a1",
+          "titulo": "Arquivos, pastas e terminal",
+          "min": 5
+        },
+        {
+          "id": "m06-a2",
+          "titulo": "Cliente, servidor e HTTP",
+          "min": 4
+        },
+        {
+          "id": "m06-a3",
+          "titulo": "JSON: a língua que os programas falam",
+          "min": 7
+        },
+        {
+          "id": "m06-a4",
+          "titulo": "O que é uma API e uma chave de API",
+          "min": 5
+        },
+        {
+          "id": "m06-a5",
+          "titulo": "Variáveis de ambiente e segredos",
+          "min": 5
+        },
+        {
+          "id": "m06-a6",
+          "titulo": "Git e GitHub: a máquina do tempo do código",
+          "min": 5
+        },
+        {
+          "id": "m06-a7",
+          "titulo": "Ler código sem medo: Python e JavaScript",
+          "min": 4
+        },
+        {
+          "id": "m06-a8",
+          "titulo": "Front-end, back-end, banco de dados e deploy",
+          "min": 5
+        }
+      ]
+    },
+    {
+      "id": "m07",
+      "titulo": "Falando com modelos pela API",
+      "subtitulo": "A primeira chamada e o que vem depois",
+      "resumo": "Da primeira chamada ao controle de custo: como programas conversam com modelos.",
+      "objetivos": [
+        "Montar e ler uma chamada à API de um modelo",
+        "Explicar por que a API não tem memória",
+        "Calcular o custo de uma chamada em tokens",
+        "Pedir JSON confiável e tratar erros e limites",
+        "Reduzir custo com cache, lote e escolha de modelo"
+      ],
+      "pratica_min": 90,
+      "aulas": [
+        {
+          "id": "m07-a1",
+          "titulo": "Do chat à API: o que muda",
+          "min": 4
+        },
+        {
+          "id": "m07-a2",
+          "titulo": "Anatomia de uma chamada",
+          "min": 4
+        },
+        {
+          "id": "m07-a3",
+          "titulo": "A API não lembra de nada",
+          "min": 4
+        },
+        {
+          "id": "m07-a4",
+          "titulo": "Tokens, preço e limites",
+          "min": 7
+        },
+        {
+          "id": "m07-a5",
+          "titulo": "Streaming e respostas longas",
+          "min": 4
+        },
+        {
+          "id": "m07-a6",
+          "titulo": "Saída estruturada: JSON confiável",
+          "min": 7
+        },
+        {
+          "id": "m07-a7",
+          "titulo": "Os controles: esforço, tamanho e motivos de parada",
+          "min": 5
+        },
+        {
+          "id": "m07-a8",
+          "titulo": "Economia: cache, lote e o modelo certo",
+          "min": 5
+        },
+        {
+          "id": "m07-a9",
+          "titulo": "As outras APIs falam quase a mesma língua",
+          "min": 5
+        }
+      ]
+    },
+    {
+      "id": "m08",
+      "titulo": "Conhecimento sob demanda",
+      "subtitulo": "Embeddings, busca e RAG",
+      "resumo": "Como entregar ao modelo os seus documentos na hora da pergunta.",
+      "objetivos": [
+        "Explicar por que um modelo não conhece os seus dados",
+        "Descrever o pipeline de RAG do documento à resposta",
+        "Escolher como fatiar documentos e como buscar",
+        "Saber quando RAG não é a melhor saída",
+        "Diagnosticar onde um RAG está falhando"
+      ],
+      "pratica_min": 60,
+      "aulas": [
+        {
+          "id": "m08-a1",
+          "titulo": "O modelo não conhece os seus dados",
+          "min": 5
+        },
+        {
+          "id": "m08-a2",
+          "titulo": "Busca por significado",
+          "min": 4
+        },
+        {
+          "id": "m08-a3",
+          "titulo": "RAG passo a passo",
+          "min": 7
+        },
+        {
+          "id": "m08-a4",
+          "titulo": "Fatiar documentos: chunking",
+          "min": 5
+        },
+        {
+          "id": "m08-a5",
+          "titulo": "Banco vetorial, busca híbrida e reranking",
+          "min": 5
+        },
+        {
+          "id": "m08-a6",
+          "titulo": "Citar a fonte e saber dizer \"não sei\"",
+          "min": 4
+        },
+        {
+          "id": "m08-a7",
+          "titulo": "Quando não usar RAG",
+          "min": 4
+        },
+        {
+          "id": "m08-a8",
+          "titulo": "Onde um RAG quebra e como consertar",
+          "min": 4
+        }
+      ]
+    },
+    {
+      "id": "m09",
+      "titulo": "Ferramentas e agentes",
+      "subtitulo": "Quando o modelo passa a agir",
+      "resumo": "Como um modelo usa ferramentas, age em etapas e quando isso vale a pena.",
+      "objetivos": [
+        "Explicar como funciona o uso de ferramentas",
+        "Escrever a descrição de uma ferramenta",
+        "Descrever o loop de um agente",
+        "Decidir entre um fluxo fixo e um agente",
+        "Explicar o que é MCP e para que serve"
+      ],
+      "pratica_min": 60,
+      "aulas": [
+        {
+          "id": "m09-a1",
+          "titulo": "Tool use: o modelo pede, o seu código faz",
+          "min": 4
+        },
+        {
+          "id": "m09-a2",
+          "titulo": "Como descrever uma ferramenta",
+          "min": 4
+        },
+        {
+          "id": "m09-a3",
+          "titulo": "O loop do agente",
+          "min": 6
+        },
+        {
+          "id": "m09-a4",
+          "titulo": "Workflow ou agente",
+          "min": 5
+        },
+        {
+          "id": "m09-a5",
+          "titulo": "MCP: um padrão para conectar ferramentas",
+          "min": 5
+        },
+        {
+          "id": "m09-a6",
+          "titulo": "Memória, contexto longo e subagentes",
+          "min": 5
+        },
+        {
+          "id": "m09-a7",
+          "titulo": "Agentes de código e uso do computador",
+          "min": 5
+        },
+        {
+          "id": "m09-a8",
+          "titulo": "Rédeas: permissões, confirmação e limites",
+          "min": 4
+        }
+      ]
+    },
+    {
+      "id": "m10",
+      "titulo": "Evals",
+      "subtitulo": "Como saber se está bom",
+      "resumo": "Conjuntos de teste, corretores e o ciclo que troca achismo por medida.",
+      "objetivos": [
+        "Montar um conjunto de casos de teste",
+        "Escolher entre corretor por código, por modelo e humano",
+        "Escrever uma rubrica para um modelo juiz",
+        "Rodar o ciclo de analisar erros, mudar e medir de novo"
+      ],
+      "pratica_min": 60,
+      "aulas": [
+        {
+          "id": "m10-a1",
+          "titulo": "\"Parece bom\" não é medida",
+          "min": 5
+        },
+        {
+          "id": "m10-a2",
+          "titulo": "Monte o seu conjunto de testes",
+          "min": 5
+        },
+        {
+          "id": "m10-a3",
+          "titulo": "Três tipos de corretor",
+          "min": 4
+        },
+        {
+          "id": "m10-a4",
+          "titulo": "O modelo como juiz",
+          "min": 7
+        },
+        {
+          "id": "m10-a5",
+          "titulo": "Medir RAG e agentes",
+          "min": 4
+        },
+        {
+          "id": "m10-a6",
+          "titulo": "O ciclo de melhoria",
+          "min": 4
+        },
+        {
+          "id": "m10-a7",
+          "titulo": "Observar em produção",
+          "min": 4
+        }
+      ]
+    },
+    {
+      "id": "m11",
+      "titulo": "Segurança, privacidade e responsabilidade",
+      "subtitulo": "O que pode dar errado e como se proteger",
+      "resumo": "Prompt injection, segredos, dados pessoais e como projetar para o erro.",
+      "objetivos": [
+        "Reconhecer e reduzir o risco de prompt injection",
+        "Evitar os vazamentos clássicos de chaves",
+        "Tratar dados pessoais de acordo com a LGPD",
+        "Projetar apps que aguentam o erro do modelo",
+        "Limitar o poder de um agente"
+      ],
+      "pratica_min": 45,
+      "aulas": [
+        {
+          "id": "m11-a1",
+          "titulo": "Prompt injection",
+          "min": 9
+        },
+        {
+          "id": "m11-a2",
+          "titulo": "Jailbreak, guardrails e defesa em camadas",
+          "min": 6
+        },
+        {
+          "id": "m11-a3",
+          "titulo": "Chaves e segredos: os vazamentos clássicos",
+          "min": 5
+        },
+        {
+          "id": "m11-a4",
+          "titulo": "Dados pessoais e LGPD",
+          "min": 6
+        },
+        {
+          "id": "m11-a5",
+          "titulo": "Projetar para o erro em áreas sensíveis",
+          "min": 5
+        },
+        {
+          "id": "m11-a6",
+          "titulo": "Agentes com poder: o menor privilégio",
+          "min": 5
+        },
+        {
+          "id": "m11-a7",
+          "titulo": "Viés, direitos autorais e transparência",
+          "min": 5
+        },
+        {
+          "id": "m11-a8",
+          "titulo": "O quadro maior: segurança de IA",
+          "min": 5
+        }
+      ]
+    },
+    {
+      "id": "m12",
+      "titulo": "Do protótipo ao produto",
+      "subtitulo": "O que muda quando outras pessoas usam",
+      "resumo": "Arquitetura, custo, latência, confiabilidade e operação de um app de IA.",
+      "objetivos": [
+        "Desenhar a arquitetura de um app de IA",
+        "Decidir entre prompt, RAG e fine-tuning",
+        "Controlar custo e tempo de resposta",
+        "Preparar o app para falhas e para a troca de modelo"
+      ],
+      "pratica_min": 45,
+      "aulas": [
+        {
+          "id": "m12-a1",
+          "titulo": "O mapa de um app de IA",
+          "min": 5
+        },
+        {
+          "id": "m12-a2",
+          "titulo": "Prompt, RAG ou fine-tuning",
+          "min": 5
+        },
+        {
+          "id": "m12-a3",
+          "titulo": "Custo e latência",
+          "min": 5
+        },
+        {
+          "id": "m12-a4",
+          "titulo": "Confiabilidade: quando a chamada falha",
+          "min": 4
+        },
+        {
+          "id": "m12-a5",
+          "titulo": "Experiência do usuário com IA",
+          "min": 5
+        },
+        {
+          "id": "m12-a6",
+          "titulo": "Versionar prompts e trocar de modelo",
+          "min": 4
+        },
+        {
+          "id": "m12-a7",
+          "titulo": "Operar: custo, qualidade e incidentes",
+          "min": 4
+        }
+      ]
+    },
+    {
+      "id": "m13",
+      "titulo": "Projeto final e próximos passos",
+      "subtitulo": "Um projeto seu, de ponta a ponta",
+      "resumo": "Um projeto de ponta a ponta e o mapa do que estudar depois.",
+      "objetivos": [
+        "Escolher e delimitar um projeto próprio",
+        "Levar o projeto do rascunho ao lançamento com testes e segurança",
+        "Montar um portfólio que mostra o que você sabe fazer",
+        "Planejar os próximos estudos"
+      ],
+      "pratica_min": 480,
+      "aulas": [
+        {
+          "id": "m13-a1",
+          "titulo": "Escolha o seu projeto",
+          "min": 5
+        },
+        {
+          "id": "m13-a2",
+          "titulo": "Do rascunho ao lançamento em seis etapas",
+          "min": 5
+        },
+        {
+          "id": "m13-a3",
+          "titulo": "Portfólio: mostrar o que você sabe fazer",
+          "min": 5
+        },
+        {
+          "id": "m13-a4",
+          "titulo": "Como se manter atualizado",
+          "min": 4
+        },
+        {
+          "id": "m13-a5",
+          "titulo": "O que estudar depois",
+          "min": 5
+        },
+        {
+          "id": "m13-a6",
+          "titulo": "A lista de conferência do engenheiro",
+          "min": 5
+        }
+      ]
+    }
+  ],
+  "guias": [
+    {
+      "id": "guia-claude",
+      "titulo": "Claude",
+      "resumo": "Projetos, artefatos, skills, conectores e Claude Code.",
+      "arquivo": "conteudo/guias/claude.md"
+    },
+    {
+      "id": "guia-chatgpt",
+      "titulo": "ChatGPT",
+      "resumo": "Modos do modelo, memória, projetos, pesquisa e agentes.",
+      "arquivo": "conteudo/guias/chatgpt.md"
+    },
+    {
+      "id": "guia-gemini",
+      "titulo": "Gemini",
+      "resumo": "Gems, integração com o Google, NotebookLM e AI Studio.",
+      "arquivo": "conteudo/guias/gemini.md"
+    },
+    {
+      "id": "guia-grok",
+      "titulo": "Grok",
+      "resumo": "Busca em tempo real no X, modos de raciocínio e limites.",
+      "arquivo": "conteudo/guias/grok.md"
+    },
+    {
+      "id": "guia-comparativo",
+      "titulo": "Qual usar para quê",
+      "resumo": "Um roteiro para combinar as quatro ferramentas no dia a dia.",
+      "arquivo": "conteudo/guias/comparativo.md"
+    }
+  ]
+}

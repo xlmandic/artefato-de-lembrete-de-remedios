@@ -1,0 +1,18 @@
+[
+  { "termo": "Neurônio artificial", "en": "artificial neuron", "def": "A peça básica de uma rede neural: multiplica cada entrada por um peso, soma tudo, acrescenta um viés e passa o resultado por uma função de ativação.", "aula": "m02-a2" },
+  { "termo": "Camada", "en": "layer", "def": "Fileira de neurônios que recebem as mesmas entradas. A saída de uma camada é a entrada da seguinte, e as camadas do meio são chamadas de ocultas.", "aula": "m02-a2" },
+  { "termo": "Função de ativação", "en": "activation function", "def": "Conta aplicada à saída de cada neurônio que permite à rede representar curvas em vez de apenas retas.", "aula": "m02-a2" },
+  { "termo": "Viés", "en": "bias", "def": "Parâmetro somado no fim da conta de um neurônio. Em inglês, a mesma palavra também designa preconceito nos dados ou nas respostas de um modelo, que é outro assunto.", "aula": "m02-a1" },
+  { "termo": "Interpretabilidade", "en": "interpretability", "def": "Área de pesquisa que tenta entender o que acontece dentro de uma rede neural e por que ela dá certa resposta.", "aula": "m02-a2" },
+  { "termo": "Função de perda", "en": "loss function", "def": "Conta que resume em um número o quanto a resposta do modelo ficou longe da resposta certa. O treino trabalha para reduzir esse número.", "aula": "m02-a3" },
+  { "termo": "Gradiente descendente", "en": "gradient descent", "def": "Método de treino que mexe cada peso um pouco na direção que faz a perda cair, repetidas vezes.", "aula": "m02-a3" },
+  { "termo": "Retropropagação", "en": "backpropagation", "def": "Cálculo que descobre, da saída de volta até a entrada, quanto cada peso contribuiu para o erro e em que direção deve ser ajustado.", "aula": "m02-a3" },
+  { "termo": "Taxa de aprendizado", "en": "learning rate", "def": "O tamanho do passo de cada ajuste dos pesos. Grande demais, o treino oscila; pequena demais, ele fica lento.", "aula": "m02-a3" },
+  { "termo": "Generalização", "en": "generalization", "def": "Capacidade do modelo de acertar casos novos, que não estavam no treino.", "aula": "m02-a4" },
+  { "termo": "Overfitting", "en": "overfitting", "def": "Sobreajuste: o modelo se molda demais aos exemplos de treino, incluindo coincidências, e vai mal em dados novos. O defeito oposto, de não captar nem o padrão do treino, é o underfitting.", "aula": "m02-a4" },
+  { "termo": "Conjuntos de treino, validação e teste", "en": "training, validation and test sets", "def": "As três partes em que os dados são separados: uma para ajustar os pesos, uma para comparar versões durante o desenvolvimento e uma, trancada, para a medida final.", "aula": "m02-a4" },
+  { "termo": "Rótulo", "en": "label", "def": "A resposta certa que acompanha um exemplo de treino, como \"spam\" ao lado de um e-mail.", "aula": "m02-a5" },
+  { "termo": "Aprendizado autossupervisionado", "en": "self-supervised learning", "def": "Treino em que a resposta certa vem dos próprios dados: esconde-se um pedaço e o modelo tenta prevê-lo. É a base do pré-treino dos LLMs.", "aula": "m02-a5" },
+  { "termo": "Aprendizado por reforço", "en": "reinforcement learning, RL", "def": "Treino em que um agente age, recebe recompensa ou punição pelo resultado e ajusta a estratégia por tentativa e erro.", "aula": "m02-a5" },
+  { "termo": "GPU", "en": "graphics processing unit", "def": "Placa de vídeo. Chip com milhares de núcleos simples que fazem muitas contas ao mesmo tempo, usado para treinar e rodar redes neurais.", "aula": "m02-a6" }
+]

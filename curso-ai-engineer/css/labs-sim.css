@@ -1,0 +1,117 @@
+/* Estilos dos laboratórios de simulação (um bloco por laboratório). */
+
+/* ---------- comum aos gráficos e leituras ---------- */
+.lab { --sim-destaque: #ffd76a; } /* único tom de destaque sobre o azul: o modelo, a escolha, o selecionado */
+.sim-caixa { margin: 4px 0 0; border-radius: 3px; }
+.sim-caixa:focus-visible { outline: 2px solid var(--traco); outline-offset: 3px; }
+.sim-grafico { display: block; overflow: visible; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.sim-grafico text { fill: var(--traco); font: 400 12px var(--f-ui); }
+.sim-grafico .sim-num { font-variant-numeric: tabular-nums; opacity: .85; }
+.sim-grafico .sim-rotulo-eixo { opacity: .85; }
+.sim-grafico .sim-valor { font-weight: 600; font-variant-numeric: tabular-nums; }
+.sim-grafico .sim-vazio { font-size: 13px; opacity: .85; }
+.sim-grade { stroke: var(--traco-fraco); stroke-width: 1; }
+.sim-eixo { stroke: var(--traco-medio); stroke-width: 1; }
+.sim-alvo { fill: transparent; cursor: pointer; }
+.lab .sim-leitura { min-height: 3em; margin: 10px 0 0; font-size: 14px; line-height: 1.5; }
+.sim-legenda { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 6px 0 0; padding: 0; list-style: none; font-size: 13px; }
+.sim-legenda li { display: flex; align-items: center; gap: 6px; }
+.lab .sim-chave { width: 22px; height: 12px; flex: none; }
+.sim-detalhes { margin: 14px 0 0; border-top: 1px solid var(--traco-fraco); }
+.sim-detalhes summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 600; font-size: 14px; list-style: none; }
+.sim-detalhes summary::-webkit-details-marker { display: none; }
+.sim-detalhes summary::before { content: "+"; display: inline-block; width: 18px; font-weight: 400; }
+.sim-detalhes[open] summary::before { content: "−"; }
+.sim-detalhes td, .sim-detalhes th { font-variant-numeric: tabular-nums; }
+.sim-rolagem { overflow-x: auto; }
+.lab .sim-controle { min-height: 40px; margin-top: 0; }
+
+/* ---------- treino-reta ---------- */
+.treino-reta-ponto { fill: var(--traco); stroke: var(--planta); stroke-width: 2; }
+.treino-reta-ponto.ativo { stroke: var(--sim-destaque); }
+.treino-reta-reta { stroke: var(--sim-destaque); stroke-width: 2; stroke-linecap: round; fill: none; }
+.treino-reta-erro { stroke: var(--traco-medio); stroke-width: 1; }
+.treino-reta-curva { fill: none; stroke: var(--traco); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.lab .treino-reta-formula { margin: 4px 0 14px; padding: 8px 12px; border: 1px solid var(--traco-medio); font: 500 15px/1.4 var(--f-mono); }
+.treino-reta-curva-caixa { margin-top: 20px; }
+
+/* ---------- tokenizador ---------- */
+.tokenizador-fichas { margin: 14px 0 0; max-height: 340px; overflow-y: auto; }
+.tokenizador-atalhos .lab-chip { min-height: 40px; }
+
+/* ---------- mapa-embeddings ---------- */
+.mapa-embeddings-ponto { fill: var(--traco); stroke: var(--planta); stroke-width: 2; }
+.mapa-embeddings-termo text { opacity: .82; }
+.mapa-embeddings-termo.vizinho .mapa-embeddings-ponto { stroke: var(--sim-destaque); }
+.mapa-embeddings-termo.escolhido .mapa-embeddings-ponto { fill: var(--sim-destaque); }
+.mapa-embeddings-termo.vizinho text, .mapa-embeddings-termo.escolhido text { opacity: 1; font-weight: 600; }
+.mapa-embeddings-elo { stroke: var(--sim-destaque); stroke-width: 1.5; opacity: .8; }
+.mapa-embeddings-tabela caption { text-align: left; font-weight: 600; padding: 12px 0 4px; }
+.mapa-embeddings-tabela td:nth-child(2) { font-variant-numeric: tabular-nums; }
+
+/* ---------- proximo-token ---------- */
+.lab .proximo-token-frase { margin: 0 0 14px; font: 500 19px/1.45 var(--f-ui); }
+.proximo-token-vaga { display: inline-block; min-width: 2.4em; text-align: center; border-bottom: 2px solid var(--traco-medio); }
+.proximo-token-saiu { border-bottom: 2px solid var(--sim-destaque); font-weight: 600; }
+.lab .proximo-token-efeito { margin: 8px 0 8px; min-height: 3em; font-size: 14px; line-height: 1.5; }
+.proximo-token-barra { fill: var(--traco); }
+.proximo-token-linha.saiu .proximo-token-barra { fill: var(--sim-destaque); }
+.proximo-token-linha.saiu text { font-weight: 600; }
+.proximo-token-contagem { margin-top: 12px; }
+
+/* ---------- janela-contexto ---------- */
+.janela-contexto-conversa { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+.janela-contexto-msg { display: grid; gap: 2px; max-width: 92%; padding: 9px 12px; border: 1px solid var(--traco-medio); background: rgba(6, 22, 60, .38); }
+.janela-contexto-msg.voce { justify-self: end; }
+.janela-contexto-msg.modelo { justify-self: start; }
+.janela-contexto-msg.fora { border-style: dashed; background: none; }
+.janela-contexto-msg.fora .janela-contexto-texto { opacity: .55; }
+.janela-contexto-msg.resposta { border: 2px solid var(--sim-destaque); }
+.janela-contexto-quem { font-weight: 600; font-size: 12.5px; }
+.janela-contexto-pe { font-size: 12px; opacity: .85; }
+.janela-contexto-corte { display: flex; align-items: center; gap: 10px; font-size: 12.5px; font-weight: 600; }
+.janela-contexto-corte::before, .janela-contexto-corte::after { content: ""; flex: 1; height: 1px; background: var(--sim-destaque); }
+
+/* ---------- json ---------- */
+.lab .json-desafio { margin: 14px 0 0; font-weight: 600; }
+.json-arvore { margin: 12px 0 0; padding: 8px 10px 8px 14px; border: 1px solid var(--traco-medio); background: rgba(6, 22, 60, .38); font: 400 14px/1.35 var(--f-mono); overflow-x: auto; }
+.json-linha { display: flex; flex-wrap: wrap; align-items: center; min-height: 24px; white-space: pre-wrap; }
+.json-chave { min-height: 40px; margin: 0 -3px 0 -7px; padding: 0 4px 0 7px; border: 1px solid transparent; border-radius: 5px; background: none; color: var(--traco); font: inherit; font-weight: 500; text-decoration: underline dotted var(--traco-medio); text-underline-offset: 4px; }
+.json-chave:hover { border-color: var(--traco-medio); }
+.json-chave[aria-pressed="true"] { background: var(--traco); color: #12336f; text-decoration: none; }
+.json-chave.indice { font-weight: 400; }
+.json-valor { overflow-wrap: anywhere; }
+.json-painel { margin: 4px 0 10px; padding: 10px 12px 12px; border: 1px solid var(--traco); background: var(--planta); font: 400 14.5px/1.5 var(--f-ui); white-space: normal; }
+.json-detalhe { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 6px 16px; margin: 0; }
+.json-detalhe dt { font-size: 12.5px; opacity: .85; }
+.json-detalhe dd { margin: 0; overflow-wrap: anywhere; }
+.json-detalhe code { font: 500 14px/1.4 var(--f-mono); }
+.lab .json-retorno { margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--traco-fraco); max-width: none; }
+.lab .json-retorno:empty { display: none; }
+.json-painel .botao { margin-top: 10px; min-height: 40px; }
+
+/* ---------- custo ---------- */
+.lab .custo-rotulo { margin: 2px 0 0; font-size: 13.5px; }
+.custo-atalhos .lab-chip { min-height: 40px; }
+.custo-precos { margin-top: 14px; }
+.custo-total div { min-width: 128px; }
+.custo-real { display: block; font-size: 14px; font-variant-numeric: tabular-nums; opacity: .92; }
+
+/* ---------- injecao ---------- */
+.injecao-email { padding: 12px 14px; border: 1px solid var(--traco-medio); background: rgba(6, 22, 60, .38); }
+.lab .injecao-email p { margin: 0 0 6px; }
+.lab .injecao-cabecalho { font-size: 13.5px; }
+.injecao-ordem { background: var(--traco-fraco); border-bottom: 2px solid var(--sim-destaque); font: 400 13.5px/1.5 var(--f-mono); overflow-wrap: anywhere; }
+.lab .injecao-rodape { margin: 8px 0 0; font-size: 12.5px; opacity: .88; }
+.injecao-revelar { min-height: 40px; }
+.lab .injecao-rotulo { margin: 16px 0 8px; font-weight: 600; }
+.injecao-defesas { display: grid; gap: 8px; }
+.lab .injecao-chave { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; padding: 10px 12px; border: 1px solid var(--traco-medio); border-radius: 6px; cursor: pointer; font-weight: 400; }
+.injecao-chave input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--traco); }
+.injecao-chave:has(input:checked) { background: var(--traco-fraco); border-color: var(--traco); }
+.injecao-nome { display: block; font-weight: 600; font-size: 15px; }
+.injecao-explica { display: block; font-size: 13.5px; line-height: 1.45; }
+.injecao-veredito { margin: 14px 0 0; padding: 12px 14px; border: 1px solid var(--traco-medio); border-left: 4px solid var(--traco); }
+.injecao-veredito.vazou { border-left-color: var(--sim-destaque); }
+.lab .injecao-veredito p { margin: 0; }
+.lab .injecao-titulo { margin: 0 0 4px; font: 600 19px/1.2 var(--f-titulo); }

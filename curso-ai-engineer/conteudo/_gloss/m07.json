@@ -1,0 +1,17 @@
+[
+  { "termo": "Chamada de API", "en": "API call", "def": "Uma requisição do seu programa ao modelo, com a resposta que volta. É a unidade de uso e de cobrança.", "aula": "m07-a2" },
+  { "termo": "Messages API", "en": "Messages API", "def": "O endpoint de conversa da Anthropic: recebe modelo, instruções e mensagens, e devolve blocos de conteúdo, o motivo da parada e o consumo.", "aula": "m07-a2" },
+  { "termo": "max_tokens", "en": "max_tokens", "def": "Parâmetro que define o teto de tokens de saída de uma chamada. Paga-se pelo que foi gerado, e não pelo teto.", "aula": "m07-a2" },
+  { "termo": "Sem estado", "en": "stateless", "def": "Característica da API de não guardar nada entre uma chamada e outra. Para a conversa continuar, o programa reenvia o histórico.", "aula": "m07-a3" },
+  { "termo": "Histórico da conversa", "en": "conversation history", "def": "A lista de mensagens do usuário e do modelo que o seu programa mantém e reenvia a cada chamada.", "aula": "m07-a3" },
+  { "termo": "Tokens de entrada e de saída", "en": "input tokens, output tokens", "def": "Entrada é tudo o que você envia ao modelo. Saída é tudo o que ele gera, incluindo o raciocínio. Cada uma tem o seu preço, e a saída custa mais.", "aula": "m07-a4" },
+  { "termo": "Contagem de tokens", "en": "token counting", "def": "Consulta à API que informa quantos tokens um pedido tem, sem gerar resposta. Serve para prever o custo.", "aula": "m07-a4" },
+  { "termo": "Limite de requisições", "en": "rate limit", "def": "O máximo de chamadas e de tokens por minuto que uma conta pode usar. Quem passa do limite recebe o código 429.", "aula": "m07-a4" },
+  { "termo": "Streaming", "en": "streaming", "def": "Entrega da resposta em pedaços, enquanto o modelo gera. Diminui a espera até a primeira palavra e não muda o custo.", "aula": "m07-a5" },
+  { "termo": "Tempo até o primeiro token", "en": "time to first token, TTFT", "def": "O intervalo entre o envio do pedido e a chegada do primeiro pedaço da resposta.", "aula": "m07-a5" },
+  { "termo": "Saída estruturada", "en": "structured output", "def": "Resposta em JSON que obedece a um esquema definido por você. A API garante a forma, e não a verdade dos valores.", "aula": "m07-a6" },
+  { "termo": "Esquema", "en": "schema, JSON Schema", "def": "A descrição dos campos de um JSON: nomes, tipos e o que é obrigatório.", "aula": "m07-a6" },
+  { "termo": "Motivo de parada", "en": "stop reason", "def": "Campo da resposta que diz por que o modelo parou: terminou, bateu no teto, pediu uma ferramenta ou recusou o pedido.", "aula": "m07-a7" },
+  { "termo": "Cache de prompt", "en": "prompt caching", "def": "Desconto na parte inicial do pedido que se repete idêntica entre chamadas, como instruções longas e documentos fixos.", "aula": "m07-a8" },
+  { "termo": "Processamento em lote", "en": "batch processing", "def": "Envio de muitos pedidos de uma vez, sem resposta imediata, em troca de um preço menor.", "aula": "m07-a8" }
+]

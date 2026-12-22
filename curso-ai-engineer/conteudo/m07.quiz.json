@@ -1,0 +1,125 @@
+{
+  "quiz": [
+    {
+      "id": "m07-q1",
+      "diag": true,
+      "aula": "m07-a3",
+      "pergunta": "Você faz duas chamadas seguidas à API. Na primeira, diz o nome do seu gato. Na segunda, sem reenviar nada, pergunta qual é o nome. O que acontece?",
+      "opcoes": [
+        "O modelo responde certo, porque a conta guarda as conversas",
+        "O modelo responde certo, desde que a chave seja a mesma",
+        "O modelo não sabe, porque cada chamada começa do zero",
+        "A API devolve o erro 404"
+      ],
+      "correta": 2,
+      "explicacao": "A API não guarda nada entre uma chamada e outra. A conversa só continua quando o seu programa reenvia o histórico."
+    },
+    {
+      "id": "m07-q2",
+      "diag": true,
+      "aula": "m07-a4",
+      "pergunta": "Como é cobrado o uso de um modelo pela API?",
+      "opcoes": [
+        "Por token, com um preço para a entrada e outro, maior, para a saída",
+        "Por mensagem enviada, com preço fixo, qualquer que seja o tamanho dela",
+        "Por minuto de processamento no servidor, medido do envio até a resposta",
+        "Por mensalidade, como no aplicativo de chat, com um limite de mensagens"
+      ],
+      "correta": 0,
+      "explicacao": "Paga-se pelo que entra e pelo que sai, em tokens. A saída custa mais, e o raciocínio do modelo conta como saída."
+    },
+    {
+      "id": "m07-q3",
+      "aula": "m07-a2",
+      "pergunta": "Uma chamada define `max_tokens=16000` e a saída soma 300 tokens. Quanto se paga de saída?",
+      "opcoes": [
+        "Pelos 16.000, porque foram reservados",
+        "Por 8.000, a metade do teto",
+        "Nada, porque a saída ficou abaixo do teto definido na chamada",
+        "Pelos 300 gerados, porque o valor é só um teto"
+      ],
+      "correta": 3,
+      "explicacao": "O `max_tokens` é um limite máximo. A cobrança é pelo que foi gerado de fato."
+    },
+    {
+      "id": "m07-q4",
+      "aula": "m07-a6",
+      "pergunta": "A saída estruturada garante que o JSON segue o esquema. O que ela não garante?",
+      "opcoes": [
+        "Que os campos tenham os tipos pedidos",
+        "Que os valores extraídos estejam certos",
+        "Que os campos obrigatórios estejam presentes",
+        "Que o resultado seja um JSON válido"
+      ],
+      "correta": 1,
+      "explicacao": "O esquema cuida da forma. Se a quantidade extraída é a verdadeira, só as suas regras de validação e a conferência por amostra dizem."
+    },
+    {
+      "id": "m07-q5",
+      "aula": "m07-a7",
+      "pergunta": "Uma resposta chegou com `stop_reason` igual a `max_tokens`. O que isso significa?",
+      "opcoes": [
+        "O modelo terminou o que tinha a dizer",
+        "O modelo pediu para usar uma ferramenta",
+        "A resposta bateu no teto de saída e parou no meio",
+        "A conta atingiu o limite de requisições por minuto"
+      ],
+      "correta": 2,
+      "explicacao": "O texto está incompleto. A saída é aumentar o teto, pedir uma resposta menor ou pedir a continuação."
+    },
+    {
+      "id": "m07-q6",
+      "aula": "m07-a5",
+      "pergunta": "O que o streaming muda em uma chamada?",
+      "opcoes": [
+        "A resposta chega em pedaços, e a espera até a primeira palavra diminui",
+        "O custo da resposta cai pela metade, porque os tokens saem em blocos",
+        "O modelo raciocina mais depressa e termina a resposta em menos tempo",
+        "O histórico deixa de ser reenviado, porque a conexão fica aberta"
+      ],
+      "correta": 0,
+      "explicacao": "O streaming entrega o texto enquanto ele é gerado. Os tokens e o preço são os mesmos da chamada comum."
+    }
+  ],
+  "prova": [
+    {
+      "id": "m07-p1",
+      "aula": "m07-a8",
+      "pergunta": "As instruções de sistema de um assistente começam com a data e a hora atuais, seguidas de um manual de dez páginas. O cache de prompt nunca é aproveitado. Por quê?",
+      "opcoes": [
+        "Porque manuais longos, de muitas páginas, não podem ser guardados no cache",
+        "Porque o cache só funciona quando a resposta é pedida com streaming ligado",
+        "Porque o cache vale apenas para as mensagens do usuário, e nunca para as instruções de sistema",
+        "Porque o começo do pedido muda a cada chamada, e o cache exige um começo idêntico"
+      ],
+      "correta": 3,
+      "explicacao": "O cache vale para o início do pedido enquanto ele for igual, caractere por caractere. A hora na primeira linha muda tudo o que vem depois. O que varia vai para o fim."
+    },
+    {
+      "id": "m07-p2",
+      "aula": "m07-a8",
+      "pergunta": "Um modelo custa um quarto do preço de outro por chamada, mas erra com frequência e a tarefa precisa ser refeita várias vezes. Qual é a comparação justa entre os dois?",
+      "opcoes": [
+        "O preço por milhão de tokens de entrada de cada um",
+        "O custo por tarefa concluída, contando as tentativas",
+        "O tamanho da janela de contexto que cada um oferece",
+        "O tempo até o primeiro token aparecer na resposta"
+      ],
+      "correta": 1,
+      "explicacao": "O que importa é quanto custa resolver a tarefa. Um modelo barato que exige várias tentativas pode sair mais caro do que um que acerta de primeira."
+    },
+    {
+      "id": "m07-p3",
+      "aula": "m07-a9",
+      "pergunta": "Qual prática mais facilita a troca de modelo ou de fornecedor no futuro?",
+      "opcoes": [
+        "Concentrar a chamada ao modelo em uma única função e manter casos de teste",
+        "Escrever o nome do modelo em cada arquivo do projeto, para ficar fácil de achar depois",
+        "Usar sempre o maior modelo disponível",
+        "Evitar instruções de sistema, que mudam de um fornecedor para outro"
+      ],
+      "correta": 0,
+      "explicacao": "Com a chamada isolada, a troca acontece em um ponto só. Os casos de teste mostram se o novo modelo mantém a qualidade."
+    }
+  ]
+}

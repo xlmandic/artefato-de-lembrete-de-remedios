@@ -1,0 +1,21 @@
+[
+  { "termo": "Ferramenta", "en": "tool", "def": "Função do seu código que o modelo pode pedir para usar: consultar um sistema, fazer uma conta, executar uma ação.", "aula": "m09-a1" },
+  { "termo": "Tool use", "en": "tool use, function calling", "def": "Mecanismo em que o modelo escreve um pedido estruturado, o código em volta executa e devolve o resultado. Function calling é outro nome para a mesma coisa.", "aula": "m09-a1" },
+  { "termo": "Esquema de entrada", "en": "input schema", "def": "Descrição, em JSON Schema, dos dados que uma ferramenta aceita: campos, tipos e o que é obrigatório.", "aula": "m09-a2" },
+  { "termo": "JSON Schema", "en": "JSON Schema", "def": "Padrão para descrever o formato de um JSON. É usado para dizer ao modelo como preencher a entrada de uma ferramenta.", "aula": "m09-a2" },
+  { "termo": "Agente", "en": "agent", "def": "Sistema em que o modelo decide, dentro de um loop, quais ferramentas usar e em que ordem, até concluir a tarefa.", "aula": "m09-a3" },
+  { "termo": "Loop do agente", "en": "agent loop", "def": "O ciclo de chamar o modelo, executar as ferramentas pedidas, devolver os resultados e repetir até a resposta final.", "aula": "m09-a3" },
+  { "termo": "Motivo de parada", "en": "stop reason", "def": "Campo da resposta da API que diz por que o modelo parou: terminou, pediu uma ferramenta ou bateu no limite de tokens, entre outros.", "aula": "m09-a3" },
+  { "termo": "Workflow", "en": "workflow", "def": "Sequência de passos definida em código, com chamadas ao modelo em pontos fixos. Mais previsível e barato que um agente.", "aula": "m09-a4" },
+  { "termo": "Roteamento", "en": "routing", "def": "Padrão em que uma primeira chamada classifica o pedido e o envia para o caminho ou o modelo mais adequado.", "aula": "m09-a4" },
+  { "termo": "Orquestrador", "en": "orchestrator", "def": "Chamada ao modelo que planeja uma tarefa, distribui subtarefas a outras chamadas e junta os resultados.", "aula": "m09-a4" },
+  { "termo": "MCP", "en": "Model Context Protocol", "def": "Padrão aberto para ligar aplicativos de IA a ferramentas e dados. Um servidor MCP oferece as ferramentas e um cliente MCP, que é o aplicativo de IA, as usa.", "aula": "m09-a5" },
+  { "termo": "Conector", "en": "connector", "def": "Nome que os aplicativos de chat dão à ligação com um serviço externo, como Drive ou e-mail. Em geral é um servidor MCP.", "aula": "m09-a5" },
+  { "termo": "Compactação", "en": "compaction", "def": "Resumir a conversa de um agente para liberar espaço na janela de contexto e continuar a partir do resumo.", "aula": "m09-a6" },
+  { "termo": "Subagente", "en": "subagent", "def": "Chamada separada ao modelo, com contexto próprio, que cuida de uma subtarefa e devolve só a conclusão ao agente principal.", "aula": "m09-a6" },
+  { "termo": "Skill", "en": "skill", "def": "Pacote de instruções, às vezes com scripts, que o agente carrega para o contexto só quando a tarefa pede.", "aula": "m09-a6" },
+  { "termo": "Agente de código", "en": "coding agent", "def": "Agente com ferramentas para ler e escrever arquivos e rodar comandos no terminal, usado para programar.", "aula": "m09-a7" },
+  { "termo": "Uso do computador", "en": "computer use", "def": "Modo em que o modelo opera a tela: recebe uma captura, decide onde clicar ou o que digitar, e o programa executa.", "aula": "m09-a7" },
+  { "termo": "Humano no circuito", "en": "human in the loop", "def": "Desenho em que uma pessoa aprova uma ação do agente antes de ela ser executada.", "aula": "m09-a8" },
+  { "termo": "Sandbox", "en": "sandbox", "def": "Ambiente isolado em que um agente pode trabalhar e errar sem atingir dados ou sistemas reais.", "aula": "m09-a8" }
+]

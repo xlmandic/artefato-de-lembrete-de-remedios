@@ -1,0 +1,18 @@
+[
+  { "termo": "Modelo de fronteira", "en": "frontier model", "def": "O modelo mais avançado disponível em um dado momento. A lista muda a cada poucos meses.", "aula": "m04-a1" },
+  { "termo": "Porte", "en": "tier", "def": "O degrau de um modelo dentro da sua família, do pequeno, rápido e barato ao grande, capaz e caro.", "aula": "m04-a1" },
+  { "termo": "Descontinuação", "en": "deprecation", "def": "Desligamento programado de uma versão antiga de modelo, anunciado com antecedência pelo fornecedor.", "aula": "m04-a1" },
+  { "termo": "Pesos abertos", "en": "open weights", "def": "Modelo cujo arquivo é publicado e pode ser baixado e executado por qualquer pessoa, dentro dos termos de uma licença.", "aula": "m04-a2" },
+  { "termo": "Código aberto", "en": "open source", "def": "No sentido estrito, modelo publicado com pesos, código e dados de treino, sob licença sem restrições. A maioria dos modelos ditos abertos publica só os pesos.", "aula": "m04-a2" },
+  { "termo": "Modelo local", "en": "local model", "def": "Modelo que roda no seu próprio equipamento, sem enviar dados a um servidor de terceiros.", "aula": "m04-a2" },
+  { "termo": "Quantização", "en": "quantization", "def": "Guardar cada parâmetro com menos bits para o modelo ocupar menos memória, com uma pequena perda de qualidade. É o que permite rodar modelos em notebooks.", "aula": "m04-a2" },
+  { "termo": "Ficha do modelo", "en": "model card", "def": "Documento do fornecedor que descreve as capacidades, os limites e os testes de um modelo.", "aula": "m04-a3" },
+  { "termo": "Latência", "en": "latency", "def": "Tempo de espera pela resposta. Costuma ser medido até o primeiro token aparecer e também em tokens por segundo.", "aula": "m04-a3" },
+  { "termo": "Multimodal", "en": "multimodal", "def": "Modelo que lida com mais de um tipo de conteúdo, como texto, imagem e áudio.", "aula": "m04-a4" },
+  { "termo": "Difusão", "en": "diffusion", "def": "Técnica de geração de imagem e vídeo que parte de ruído e o remove passo a passo, guiada por uma descrição em texto.", "aula": "m04-a4" },
+  { "termo": "OCR", "en": "optical character recognition", "def": "Leitura de texto presente em uma imagem, como uma foto de documento.", "aula": "m04-a4" },
+  { "termo": "Pagamento por uso", "en": "pay-as-you-go", "def": "Cobrança pelo que foi consumido, sem mensalidade. É o modelo de cobrança das APIs, por token.", "aula": "m04-a5" },
+  { "termo": "Benchmark", "en": "benchmark", "def": "Prova padronizada, com tarefas fixas e um jeito definido de dar nota, usada para comparar modelos.", "aula": "m04-a6" },
+  { "termo": "Contaminação", "en": "data contamination", "def": "Vazamento das questões de um teste para os dados de treino, o que infla a nota sem aumentar a capacidade.", "aula": "m04-a6" },
+  { "termo": "Lei de Goodhart", "en": "Goodhart's law", "def": "Quando uma medida vira meta, ela deixa de ser uma boa medida. Explica por que benchmarks famosos perdem valor com o tempo.", "aula": "m04-a6" }
+]

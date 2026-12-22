@@ -1,0 +1,18 @@
+[
+  { "termo": "Token", "en": "token", "def": "Pedaço de texto que o modelo trata como unidade: uma palavra, parte de uma palavra ou um sinal. Limite, preço e tempo de resposta são medidos em tokens.", "aula": "m03-a1" },
+  { "termo": "Tokenizador", "en": "tokenizer", "def": "Programa que corta o texto em tokens antes de ele chegar ao modelo. Cada modelo tem o seu, e a contagem muda de um para outro.", "aula": "m03-a1" },
+  { "termo": "Embedding", "en": "embedding", "def": "Representação de um token ou de um texto como uma lista de números, de modo que sentidos parecidos fiquem próximos.", "aula": "m03-a2" },
+  { "termo": "Vetor", "en": "vector", "def": "Lista ordenada de números. É a forma em que o modelo guarda o significado de cada token.", "aula": "m03-a2" },
+  { "termo": "Similaridade de cosseno", "en": "cosine similarity", "def": "Medida de proximidade entre dois vetores: perto de 1, sentidos parecidos; perto de 0, sem relação.", "aula": "m03-a2" },
+  { "termo": "Atenção", "en": "attention, self-attention", "def": "Cálculo em que cada token consulta os outros do contexto e incorpora informação dos que mais importam para o seu sentido. É o mecanismo central do Transformer.", "aula": "m03-a3" },
+  { "termo": "Geração autorregressiva", "en": "autoregressive generation", "def": "Jeito de gerar texto um token por vez, em que cada token novo depende de tudo o que veio antes, inclusive do que o modelo acabou de escrever.", "aula": "m03-a4" },
+  { "termo": "Temperatura", "en": "temperature", "def": "Controle da amostragem que afia ou achata as probabilidades do próximo token. Baixa, dá respostas consistentes; alta, respostas variadas. Nos modelos de raciocínio mais novos, costuma ser fixa.", "aula": "m03-a4" },
+  { "termo": "Top-p", "en": "top-p, nucleus sampling", "def": "Controle da amostragem que só deixa entrar no sorteio os tokens mais prováveis, até a soma deles atingir um valor escolhido.", "aula": "m03-a4" },
+  { "termo": "Pré-treino", "en": "pre-training", "def": "Primeira e mais cara etapa do treino de um LLM, em que ele aprende a prever o próximo token em um volume enorme de texto.", "aula": "m03-a5" },
+  { "termo": "RLHF", "en": "reinforcement learning from human feedback", "def": "Etapa de treino em que avaliações de pessoas sobre as respostas são usadas para ajustar o modelo na direção do que foi bem avaliado.", "aula": "m03-a5" },
+  { "termo": "Destilação", "en": "distillation", "def": "Treinar um modelo menor para imitar as respostas de um maior, obtendo um modelo mais rápido e mais barato.", "aula": "m03-a5" },
+  { "termo": "Janela de contexto", "en": "context window", "def": "Quantidade máxima de tokens que o modelo processa em uma chamada. Tudo o que ele considera precisa caber ali: instruções, histórico, arquivos e a própria resposta.", "aula": "m03-a6" },
+  { "termo": "Alucinação", "en": "hallucination", "def": "Resposta inventada, apresentada com a mesma confiança de uma verdadeira. Decorre de o modelo gerar o que é provável sem consultar uma base de fatos.", "aula": "m03-a7" },
+  { "termo": "Raciocínio", "en": "reasoning, thinking", "def": "Rascunho que o modelo escreve antes da resposta visível, para planejar e conferir. Melhora problemas difíceis e é cobrado como tokens de saída.", "aula": "m03-a8" },
+  { "termo": "Nível de esforço", "en": "effort, thinking level", "def": "Controle que define quanto o modelo raciocina antes de responder. Mais esforço dá mais qualidade em tarefas difíceis, com mais custo e mais espera.", "aula": "m03-a8" }
+]

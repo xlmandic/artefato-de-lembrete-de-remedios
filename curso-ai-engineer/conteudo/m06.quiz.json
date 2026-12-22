@@ -1,0 +1,125 @@
+{
+  "quiz": [
+    {
+      "id": "m06-q1",
+      "diag": true,
+      "aula": "m06-a2",
+      "pergunta": "A sua integração com uma API voltou com o código de status 401. O que isso indica?",
+      "opcoes": [
+        "O servidor da API está fora do ar",
+        "A credencial enviada está ausente ou é inválida",
+        "O endereço chamado não existe",
+        "Você fez pedidos demais em pouco tempo e passou do limite"
+      ],
+      "correta": 1,
+      "explicacao": "O 401 é um problema de autenticação: falta a chave ou ela está errada. Endereço inexistente é 404, excesso de pedidos é 429 e falha do servidor é 500."
+    },
+    {
+      "id": "m06-q2",
+      "diag": true,
+      "aula": "m06-a3",
+      "pergunta": "Qual destes textos é um JSON válido?",
+      "opcoes": [
+        "`{'nome': 'Areia', 'preco': 24.50}`",
+        "`{\"nome\": \"Areia\", \"preco\": 24,50}`",
+        "`{\"nome\": \"Areia\", \"preco\": 24.50}`",
+        "`{\"nome\": \"Areia\", \"preco\": 24.50,}`"
+      ],
+      "correta": 2,
+      "explicacao": "O JSON exige aspas duplas, ponto como separador decimal e nenhuma vírgula depois do último item."
+    },
+    {
+      "id": "m06-q3",
+      "aula": "m06-a5",
+      "pergunta": "Onde deve ficar a chave de API de um aplicativo web que usa um modelo de IA?",
+      "opcoes": [
+        "No back-end, lida de uma variável de ambiente",
+        "No JavaScript da página, para a resposta chegar mais rápido",
+        "Em um arquivo do repositório, para a equipe toda ter acesso",
+        "No texto do prompt, para o modelo se identificar"
+      ],
+      "correta": 0,
+      "explicacao": "Tudo o que vai para o navegador pode ser lido por qualquer visitante, e tudo o que entra no Git fica no histórico. A chave mora no servidor, fora do código."
+    },
+    {
+      "id": "m06-q4",
+      "aula": "m06-a6",
+      "pergunta": "Você vai pedir a um agente de código uma mudança grande e arriscada no seu projeto. O que fazer antes?",
+      "opcoes": [
+        "Copiar a pasta do projeto com outro nome",
+        "Apagar a pasta `.git` para começar limpo",
+        "Pedir ao agente que trabalhe sem mostrar o diff",
+        "Fazer um commit, para poder voltar a esse ponto"
+      ],
+      "correta": 3,
+      "explicacao": "O commit é uma foto do projeto. Com ela guardada, qualquer bagunça se desfaz voltando ao ponto anterior."
+    },
+    {
+      "id": "m06-q5",
+      "aula": "m06-a7",
+      "pergunta": "Um programa em Python quebrou e imprimiu um traceback de dez linhas. Por onde começar a leitura?",
+      "opcoes": [
+        "Pela primeira linha, que traz o nome do arquivo",
+        "Pela última linha, que traz o tipo do erro e a mensagem",
+        "Pela linha do meio, onde fica o resumo",
+        "Por nenhuma: tracebacks só fazem sentido para quem escreveu o código"
+      ],
+      "correta": 1,
+      "explicacao": "A última linha diz o que aconteceu. As linhas acima dizem onde, do ponto mais distante ao mais próximo do erro."
+    },
+    {
+      "id": "m06-q6",
+      "aula": "m06-a1",
+      "pergunta": "Um agente de código propõe rodar o comando `rm -rf projeto`. O que esse comando faz?",
+      "opcoes": [
+        "Apaga a pasta `projeto` com tudo o que há dentro, sem passar pela lixeira",
+        "Renomeia a pasta `projeto` para `rf` e guarda o nome antigo num arquivo",
+        "Lista os arquivos ocultos da pasta `projeto`, sem alterar nenhum deles",
+        "Cria uma cópia de segurança da pasta `projeto` antes de fazer qualquer mudança"
+      ],
+      "correta": 0,
+      "explicacao": "O `rm` remove arquivos, e as opções `-rf` estendem a remoção à pasta inteira, sem confirmação. É um comando para ler duas vezes antes de aprovar."
+    }
+  ],
+  "prova": [
+    {
+      "id": "m06-p1",
+      "aula": "m06-a8",
+      "pergunta": "Um aplicativo guarda os cadastros só na memória da página. O usuário recarrega e tudo desaparece. Que peça está faltando?",
+      "opcoes": [
+        "Um front-end com mais JavaScript",
+        "Um domínio próprio com HTTPS",
+        "Um banco de dados, acessado por um back-end",
+        "Uma chave de API com limite maior de requisições por minuto"
+      ],
+      "correta": 2,
+      "explicacao": "O que precisa durar vai para um banco de dados. A memória da página existe só enquanto ela está aberta."
+    },
+    {
+      "id": "m06-p2",
+      "aula": "m06-a5",
+      "pergunta": "Você percebe que publicou uma chave de API em um repositório público há uma hora. Qual é a primeira ação?",
+      "opcoes": [
+        "Apagar o arquivo e fazer um novo commit",
+        "Mudar o repositório para privado",
+        "Esperar para ver se alguém usa a chave",
+        "Revogar a chave no painel do fornecedor"
+      ],
+      "correta": 3,
+      "explicacao": "Só a revogação tira o valor da chave. O histórico do Git guarda o arquivo apagado, e robôs podem ter copiado a chave nos primeiros minutos."
+    },
+    {
+      "id": "m06-p3",
+      "aula": "m06-a4",
+      "pergunta": "Você assina o plano mensal de um aplicativo de chat e quer chamar o mesmo modelo a partir de um programa seu. O que vale na maioria dos casos?",
+      "opcoes": [
+        "A assinatura do chat já cobre qualquer uso pela API, sem nenhum custo adicional por chamada",
+        "A API é cobrada à parte, por consumo, com uma chave criada no painel de desenvolvedor",
+        "Basta copiar para o código a senha do aplicativo de chat, que funciona como chave",
+        "A API passa a ser gratuita para quem assina o plano do chat há mais de um ano"
+      ],
+      "correta": 1,
+      "explicacao": "Aplicativo de chat e API são produtos com cobranças separadas. Alguns planos incluem créditos de API, e por isso vale conferir o seu."
+    }
+  ]
+}

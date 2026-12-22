@@ -1,0 +1,15 @@
+[
+  { "termo": "Escopo", "en": "scope", "def": "O limite do que um projeto faz e do que fica de fora.", "aula": "m13-a1" },
+  { "termo": "Critério de sucesso", "en": "success criterion", "def": "Medida combinada antes de construir, que diz quando o sistema está pronto. Em geral, um número obtido em casos de teste.", "aula": "m13-a1" },
+  { "termo": "Especificação", "en": "spec, specification", "def": "Documento curto que descreve o que o sistema faz, para quem, o que ele não faz e como o resultado será medido.", "aula": "m13-a2" },
+  { "termo": "Protótipo", "en": "prototype", "def": "Primeira versão, sem acabamento, que percorre o caminho inteiro uma vez para mostrar que a ideia funciona.", "aula": "m13-a2" },
+  { "termo": "Linha de base", "en": "baseline", "def": "A primeira nota do sistema nos testes, usada como referência para julgar as mudanças seguintes.", "aula": "m13-a2" },
+  { "termo": "README", "en": "README", "def": "Arquivo de apresentação de um repositório, que explica o que o projeto faz, como rodar e quais são os limites.", "aula": "m13-a3" },
+  { "termo": "Portfólio", "en": "portfolio", "def": "Conjunto de projetos terminados e documentados que mostra o que uma pessoa sabe fazer.", "aula": "m13-a3" },
+  { "termo": "Fonte primária", "en": "primary source", "def": "Quem publica a informação original, como a documentação e as notas de versão de um fornecedor.", "aula": "m13-a4" },
+  { "termo": "Notas de versão", "en": "release notes, changelog", "def": "Lista datada do que mudou em um produto a cada atualização.", "aula": "m13-a4" },
+  { "termo": "SQL", "en": "SQL", "def": "Linguagem usada para consultar e alterar bancos de dados organizados em tabelas.", "aula": "m13-a5" },
+  { "termo": "Ambiente virtual", "en": "virtual environment", "def": "Pasta que isola os pacotes Python de um projeto, para que não se misturem com os de outros.", "aula": "m13-a5" },
+  { "termo": "Traceback", "en": "traceback", "def": "Mensagem de erro do Python, que mostra o caminho percorrido pelo programa até a linha que falhou.", "aula": "m13-a5" },
+  { "termo": "Lista de conferência", "en": "checklist", "def": "Sequência curta de perguntas repassada antes de uma ação importante, para não pular etapas por pressa.", "aula": "m13-a6" }
+]

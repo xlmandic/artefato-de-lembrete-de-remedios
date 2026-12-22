@@ -1,0 +1,125 @@
+{
+  "quiz": [
+    {
+      "id": "m09-q1",
+      "diag": true,
+      "aula": "m09-a1",
+      "pergunta": "Quando um assistente \"consulta um sistema\" para responder, o que acontece de fato?",
+      "opcoes": [
+        "O modelo se conecta ao sistema e faz a consulta por conta própria",
+        "O modelo já tinha os dados do sistema guardados desde o treino",
+        "O modelo escreve um pedido, e um programa executa e devolve o resultado",
+        "O sistema envia todos os seus dados ao modelo no início de cada conversa"
+      ],
+      "correta": 2,
+      "explicacao": "O modelo só produz texto. No uso de ferramentas, esse texto é um pedido em formato combinado, que o código em volta executa. O resultado volta para o contexto e o modelo responde a partir dele."
+    },
+    {
+      "id": "m09-q2",
+      "diag": true,
+      "aula": "m09-a3",
+      "pergunta": "O que transforma um modelo comum em um agente?",
+      "opcoes": [
+        "Colocá-lo em um loop, com ferramentas e um critério de parada",
+        "Treiná-lo de novo com exemplos de tarefas longas",
+        "Usar uma versão especial do modelo, vendida como agente",
+        "Dar a ele acesso direto à internet"
+      ],
+      "correta": 0,
+      "explicacao": "Um agente é o mesmo modelo dentro de um loop: ele pede ferramentas, o código executa, os resultados voltam, e isso se repete até a resposta final ou um limite."
+    },
+    {
+      "id": "m09-q3",
+      "aula": "m09-a2",
+      "pergunta": "O seu agente usa a ferramenta de estoque quando deveria usar a de preço. Qual é o primeiro conserto a tentar?",
+      "opcoes": [
+        "Trocar o modelo por um mais caro e mais capaz",
+        "Reescrever as descrições, dizendo quando usar cada uma",
+        "Juntar as duas ferramentas em uma só, com vinte campos",
+        "Aumentar o limite de passos do loop do agente"
+      ],
+      "correta": 1,
+      "explicacao": "O modelo escolhe a ferramenta lendo a descrição. Quando ele escolhe mal, o conserto mais barato é deixar claro, no texto de cada uma, em que situação ela serve e em qual não serve."
+    },
+    {
+      "id": "m09-q4",
+      "aula": "m09-a4",
+      "pergunta": "Uma tarefa tem sempre os mesmos três passos, na mesma ordem: extrair os dados de um pedido, calcular o frete e redigir a confirmação. Qual desenho é o mais indicado?",
+      "opcoes": [
+        "Um agente com liberdade para escolher os passos",
+        "Vários agentes conversando entre si",
+        "Uso do computador, com cliques na tela",
+        "Um workflow, com os três passos fixos no código"
+      ],
+      "correta": 3,
+      "explicacao": "Se o caminho é conhecido e não muda, escrevê-lo em código dá um sistema previsível, barato e fácil de testar. O agente vale quando só o modelo pode descobrir os passos."
+    },
+    {
+      "id": "m09-q5",
+      "aula": "m09-a5",
+      "pergunta": "O que o MCP padroniza?",
+      "opcoes": [
+        "O formato em que os pesos dos modelos são guardados",
+        "A conexão entre aplicativos de IA e ferramentas ou dados",
+        "O preço cobrado por token pelos fornecedores de modelos",
+        "O tamanho mínimo da janela de contexto dos modelos"
+      ],
+      "correta": 1,
+      "explicacao": "O MCP define como um servidor anuncia as suas ferramentas e como um aplicativo de IA as usa. Com isso, uma integração escrita uma vez funciona em qualquer cliente compatível."
+    },
+    {
+      "id": "m09-q6",
+      "aula": "m09-a8",
+      "pergunta": "Qual destas ações de um agente deve passar por confirmação de uma pessoa antes de ser executada?",
+      "opcoes": [
+        "Ler a tabela de preços da loja",
+        "Criar o rascunho de uma mensagem",
+        "Enviar um e-mail a um cliente",
+        "Calcular o total de um pedido"
+      ],
+      "correta": 2,
+      "explicacao": "Enviar não tem volta. Leitura, rascunho e cálculo podem correr livres, porque um erro neles é fácil de perceber e de desfazer."
+    }
+  ],
+  "prova": [
+    {
+      "id": "m09-p1",
+      "aula": "m09-a3",
+      "pergunta": "No loop de um agente, a resposta do modelo veio com um motivo de parada que não é \"terminei\" nem \"quero usar ferramenta\": o limite de tokens estourou no meio. O que o código deve fazer?",
+      "opcoes": [
+        "Executar as ferramentas que aparecerem na resposta, mesmo incompletas",
+        "Ignorar a resposta e repetir a mesma chamada para sempre",
+        "Tratar o texto parcial como a resposta final e mostrar ao usuário",
+        "Não executar nenhuma ferramenta e tratar a parada como um erro"
+      ],
+      "correta": 3,
+      "explicacao": "Ferramentas só rodam quando o motivo de parada é o pedido de uso de ferramenta. Em qualquer outra parada, o pedido pode estar cortado ou inválido, e executar seria agir em cima de um dado quebrado."
+    },
+    {
+      "id": "m09-p2",
+      "aula": "m09-a6",
+      "pergunta": "Um agente trabalha há duas horas em uma tarefa longa, começa a repetir passos já feitos e esquece o plano. Qual é a causa mais provável e o que fazer?",
+      "opcoes": [
+        "O contexto encheu de resultados antigos: compactar e guardar o plano em arquivo",
+        "O modelo ficou sobrecarregado: esperar algumas horas antes de continuar a tarefa",
+        "As ferramentas pararam de funcionar: reinstalar todas e começar do zero",
+        "A tarefa é grande demais para agentes: trocar por um workflow sem modelo"
+      ],
+      "correta": 0,
+      "explicacao": "O modelo só enxerga o que está na janela. Quando ela se enche de saídas velhas, o plano some do campo de visão. Resumir, limpar e guardar o essencial em arquivos devolve o fio da tarefa."
+    },
+    {
+      "id": "m09-p3",
+      "aula": "m09-a7",
+      "pergunta": "Por que agentes de código costumam dar mais certo do que agentes em outras áreas?",
+      "opcoes": [
+        "Porque programar é mais fácil do que as outras tarefas",
+        "Porque eles não precisam de ferramentas para trabalhar",
+        "Porque o ambiente dá retorno objetivo sobre cada passo",
+        "Porque o código nunca contém erros quando é escrito por um modelo"
+      ],
+      "correta": 2,
+      "explicacao": "O código roda ou falha, o teste passa ou não passa, e a mensagem de erro aponta o problema. Com esse retorno, o agente verifica o que fez e corrige o rumo sem depender de alguém olhando."
+    }
+  ]
+}

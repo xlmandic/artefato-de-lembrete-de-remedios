@@ -1,0 +1,16 @@
+[
+  { "termo": "Fine-tuning", "en": "fine-tuning", "def": "Ajuste fino: continuar o treino de um modelo pronto com exemplos próprios, o que muda os pesos e gera uma versão personalizada.", "aula": "m12-a2" },
+  { "termo": "LoRA", "en": "low-rank adaptation", "def": "Forma econômica de fine-tuning, que treina um pequeno conjunto de pesos adicionais em vez de alterar o modelo inteiro.", "aula": "m12-a2" },
+  { "termo": "Destilação", "en": "distillation", "def": "Treinar um modelo pequeno com as respostas de um modelo grande, para que ele imite o grande em uma tarefa específica.", "aula": "m12-a2" },
+  { "termo": "Latência", "en": "latency", "def": "Tempo entre o envio do pedido e a chegada da resposta.", "aula": "m12-a3" },
+  { "termo": "Roteamento de modelos", "en": "model routing", "def": "Escolher, a cada pedido, qual modelo vai responder, mandando o fácil para um modelo pequeno e o difícil para um grande.", "aula": "m12-a3" },
+  { "termo": "Custo por tarefa concluída", "en": "cost per completed task", "def": "Quanto custa chegar ao resultado final, somando todas as chamadas, as tentativas repetidas e o retrabalho humano.", "aula": "m12-a3" },
+  { "termo": "Backoff exponencial", "en": "exponential backoff", "def": "Estratégia de repetir uma chamada que falhou esperando cada vez mais entre uma tentativa e a seguinte.", "aula": "m12-a4" },
+  { "termo": "Idempotência", "en": "idempotency", "def": "Propriedade de uma operação que pode ser repetida sem produzir efeito em dobro.", "aula": "m12-a4" },
+  { "termo": "Fallback", "en": "fallback", "def": "Caminho reserva, como um segundo modelo ou fornecedor, usado quando o principal falha.", "aula": "m12-a4" },
+  { "termo": "Degradação elegante", "en": "graceful degradation", "def": "Continuar atendendo com uma versão mais simples do serviço quando uma parte falha, em vez de parar tudo.", "aula": "m12-a4" },
+  { "termo": "Descontinuação", "en": "deprecation", "def": "Aviso do fornecedor de que um modelo ou recurso será desligado em uma data marcada.", "aula": "m12-a6" },
+  { "termo": "Lançamento gradual", "en": "canary release", "def": "Liberar uma versão nova para uma pequena parte dos pedidos e ampliar só se os números se mantiverem.", "aula": "m12-a6" },
+  { "termo": "p50 e p95", "en": "p50, p95 percentiles", "def": "Percentis de tempo de resposta. O p50 é a mediana, e o p95 é o tempo que 95% das respostas não ultrapassam.", "aula": "m12-a7" },
+  { "termo": "Kill switch", "en": "kill switch", "def": "Controle que desliga um recurso na hora, sem precisar publicar código novo.", "aula": "m12-a7" }
+]

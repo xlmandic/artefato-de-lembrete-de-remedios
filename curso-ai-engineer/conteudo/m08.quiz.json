@@ -1,0 +1,125 @@
+{
+  "quiz": [
+    {
+      "id": "m08-q1",
+      "diag": true,
+      "aula": "m08-a1",
+      "pergunta": "A tabela de preços da sua loja muda toda semana, e você quer um assistente que responda sobre ela. Qual é o caminho mais indicado para o modelo usar esses dados?",
+      "opcoes": [
+        "Treinar o modelo de novo a cada mudança da tabela",
+        "Entregar os dados no contexto, na hora de cada pergunta",
+        "Esperar a próxima versão do modelo, que já virá atualizada",
+        "Ditar a tabela ao modelo em uma conversa para ele decorar"
+      ],
+      "correta": 1,
+      "explicacao": "O modelo só usa o que aprendeu no treino e o que está na janela. Dados seus e que mudam entram pelo contexto, colados inteiros ou buscados por trecho, sem treino nenhum."
+    },
+    {
+      "id": "m08-q2",
+      "diag": true,
+      "aula": "m08-a3",
+      "pergunta": "O que acontece na etapa de consulta de um RAG?",
+      "opcoes": [
+        "O modelo passa por um treino rápido com os documentos antes de responder",
+        "O modelo entra no banco de dados e procura a resposta sozinho",
+        "Um programa busca os trechos parecidos e os coloca no prompt para o modelo",
+        "Todos os documentos são enviados inteiros ao modelo a cada pergunta"
+      ],
+      "correta": 2,
+      "explicacao": "Na consulta, um programa comum busca os trechos e monta o prompt. O modelo só lê o texto que recebeu e escreve a resposta."
+    },
+    {
+      "id": "m08-q3",
+      "aula": "m08-a2",
+      "pergunta": "Um cliente pergunta \"posso devolver?\" e o manual só fala em \"política de trocas\". Por que a busca por significado encontra o trecho?",
+      "opcoes": [
+        "Porque textos de sentido parecido ficam com vetores próximos",
+        "Porque ela procura as letras de \"devolver\" dentro da palavra \"trocas\"",
+        "Porque o modelo de embeddings foi treinado com o manual da loja",
+        "Porque ela traduz a pergunta para o inglês antes de procurar"
+      ],
+      "correta": 0,
+      "explicacao": "O modelo de embeddings coloca na mesma vizinhança os textos que falam da mesma ideia. A busca mede a proximidade entre os vetores, e não a coincidência de letras."
+    },
+    {
+      "id": "m08-q4",
+      "aula": "m08-a4",
+      "pergunta": "Você indexou um manual cortando o texto a cada 500 caracteres, sem olhar a estrutura. Qual problema é o mais provável?",
+      "opcoes": [
+        "O modelo de embeddings recusa pedaços desse tamanho",
+        "A busca fica lenta demais para ser usada em um aplicativo",
+        "Os pedaços ficam idênticos entre si e a busca devolve repetições",
+        "Frases e tabelas cortadas ao meio, com pedaços sem contexto"
+      ],
+      "correta": 3,
+      "explicacao": "O corte cego separa a regra da sua exceção e a linha da tabela do seu cabeçalho. Seguir seções, perguntas e linhas do documento evita isso."
+    },
+    {
+      "id": "m08-q5",
+      "aula": "m08-a6",
+      "pergunta": "Por que mandar o modelo citar a fonte de cada afirmação não elimina a alucinação?",
+      "opcoes": [
+        "Porque os modelos não conseguem citar trechos numerados",
+        "Porque o modelo ainda pode ler mal o trecho que citou",
+        "Porque a citação faz o modelo ignorar os trechos",
+        "Porque citar a fonte só funciona em perguntas em inglês"
+      ],
+      "correta": 1,
+      "explicacao": "A citação mostra de onde o texto saiu e permite conferir. Quem confere é uma pessoa ou um programa: o modelo ainda pode interpretar errado o que leu."
+    },
+    {
+      "id": "m08-q6",
+      "aula": "m08-a8",
+      "pergunta": "O assistente com RAG deu uma resposta errada. Qual deve ser o primeiro passo do diagnóstico?",
+      "opcoes": [
+        "Trocar o modelo por outro mais capaz e caro",
+        "Reescrever todas as instruções do prompt",
+        "Olhar os trechos recuperados para a pergunta",
+        "Aumentar o tamanho máximo da resposta"
+      ],
+      "correta": 2,
+      "explicacao": "Os trechos recuperados mostram se o erro nasceu na busca, quando o trecho certo não veio, ou na geração, quando veio e o modelo usou mal. Cada caso pede um conserto diferente."
+    }
+  ],
+  "prova": [
+    {
+      "id": "m08-p1",
+      "aula": "m08-a7",
+      "pergunta": "Você tem um contrato de 30 páginas, que não muda, e precisa fazer dezenas de perguntas sobre ele pela API. O que faz mais sentido?",
+      "opcoes": [
+        "Montar um RAG com banco vetorial e reranker",
+        "Fazer fine-tuning do modelo com o contrato",
+        "Usar a busca na web para localizar o contrato",
+        "Colar o contrato inteiro no contexto, com cache"
+      ],
+      "correta": 3,
+      "explicacao": "Material estável que cabe na janela dispensa a busca: o modelo vê o documento todo e nenhuma etapa de recuperação pode errar. O cache reduz o custo de repetir o mesmo texto."
+    },
+    {
+      "id": "m08-p2",
+      "aula": "m08-a5",
+      "pergunta": "A sua busca por significado vai bem em perguntas gerais, mas falha quando o usuário digita um código exato, como \"REF-8841\". O que tende a resolver?",
+      "opcoes": [
+        "Busca híbrida, com palavra e significado juntos",
+        "Pedaços maiores, para o código aparecer mais vezes",
+        "Um modelo de linguagem mais caro para escrever a resposta",
+        "Um k menor, para virem menos trechos por pergunta"
+      ],
+      "correta": 0,
+      "explicacao": "Códigos e nomes exatos são o ponto forte da busca por palavra e o ponto fraco dos embeddings. A busca híbrida roda as duas e junta os resultados."
+    },
+    {
+      "id": "m08-p3",
+      "aula": "m08-a8",
+      "pergunta": "Nos registros, você vê que o trecho correto estava entre os recuperados, mas a resposta contradiz o que ele diz. Onde está o problema e o que tentar primeiro?",
+      "opcoes": [
+        "Na busca: refazer o chunking com pedaços menores",
+        "Na indexação: gerar de novo os embeddings de todo o acervo",
+        "Na geração: mandar menos trechos e esclarecer a instrução",
+        "No banco vetorial: trocar por um serviço dedicado"
+      ],
+      "correta": 2,
+      "explicacao": "Se o trecho certo chegou, a busca fez a parte dela. O conserto fica na geração: menos ruído em volta do trecho, instrução explícita de usar só os trechos e nenhuma versão antiga do documento no meio."
+    }
+  ]
+}

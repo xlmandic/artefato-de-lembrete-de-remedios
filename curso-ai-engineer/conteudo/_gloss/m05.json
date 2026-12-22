@@ -1,0 +1,16 @@
+[
+  { "termo": "Prompt", "en": "prompt", "def": "O texto que você entrega ao modelo: o pedido, com as instruções e o material que o acompanham.", "aula": "m05-a2" },
+  { "termo": "Engenharia de prompt", "en": "prompt engineering", "def": "O trabalho de escrever, testar e melhorar um prompt até o resultado ficar bom e estável.", "aula": "m05-a2" },
+  { "termo": "Critério de pronto", "en": "definition of done", "def": "A frase do pedido que diz como o resultado será julgado. Sem ela, o modelo decide sozinho quando parar.", "aula": "m05-a2" },
+  { "termo": "Few-shot", "en": "few-shot prompting", "def": "Pedir com alguns exemplos do resultado esperado dentro do próprio prompt, em geral de três a cinco.", "aula": "m05-a3" },
+  { "termo": "Zero-shot", "en": "zero-shot prompting", "def": "Pedir sem dar nenhum exemplo, só com a instrução.", "aula": "m05-a3" },
+  { "termo": "Delimitador", "en": "delimiter", "def": "Marca que separa as partes de um prompt, como uma tag no estilo XML ou um título de Markdown.", "aula": "m05-a3" },
+  { "termo": "Mensagem do usuário", "en": "user message", "def": "O pedido da vez, enviado por quem conversa com o modelo. Tem menos peso que as instruções de sistema.", "aula": "m05-a4" },
+  { "termo": "Instruções permanentes", "en": "custom instructions", "def": "Texto gravado uma vez na conta ou em um projeto, que acompanha todas as conversas dali em diante.", "aula": "m05-a4" },
+  { "termo": "Role prompting", "en": "role prompting", "def": "Dar um papel ao modelo, como contador ou revisor. Ajuda quando o papel traz contexto real sobre público e padrão de qualidade.", "aula": "m05-a4" },
+  { "termo": "Skill", "en": "skill", "def": "Pacote de instruções reutilizáveis que a ferramenta carrega quando a tarefa pede, sem ocupar a janela o tempo todo.", "aula": "m05-a4" },
+  { "termo": "Encadeamento de prompts", "en": "prompt chaining", "def": "Dividir uma tarefa em etapas, em que a saída de um pedido vira a entrada do seguinte.", "aula": "m05-a5" },
+  { "termo": "Modo de planejamento", "en": "plan mode", "def": "Modo em que o modelo primeiro mostra o plano do que pretende fazer e só executa depois da aprovação.", "aula": "m05-a5" },
+  { "termo": "Caso de teste", "en": "test case", "def": "Uma entrada guardada para repetir toda vez que o prompt mudar, e assim comparar versões.", "aula": "m05-a6" },
+  { "termo": "Engenharia de contexto", "en": "context engineering", "def": "Escolher e organizar tudo o que entra na janela do modelo: instruções, exemplos, documentos, memória, resultados de ferramentas e histórico.", "aula": "m05-a7" }
+]

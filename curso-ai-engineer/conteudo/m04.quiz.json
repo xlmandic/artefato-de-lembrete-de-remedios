@@ -1,0 +1,125 @@
+{
+  "quiz": [
+    {
+      "id": "m04-q1",
+      "diag": true,
+      "aula": "m04-a1",
+      "pergunta": "Um amigo diz: \"testei o Gemini e achei fraco\". Qual pergunta ajuda mais a entender essa opinião?",
+      "opcoes": [
+        "Em que cidade você estava quando fez o teste?",
+        "Qual modelo da família você usou, e em qual plano?",
+        "Você testou pelo celular, pelo computador ou pelos dois?",
+        "A que horas do dia você costuma usar o aplicativo?"
+      ],
+      "correta": 1,
+      "explicacao": "O nome do aplicativo cobre uma escada de modelos. O plano gratuito costuma entregar um porte menor, então a opinião só diz algo quando se sabe qual modelo respondeu."
+    },
+    {
+      "id": "m04-q2",
+      "aula": "m04-a2",
+      "pergunta": "O que caracteriza um modelo de pesos abertos?",
+      "opcoes": [
+        "O arquivo do modelo é publicado e pode ser baixado e executado",
+        "Ele só funciona dentro do aplicativo oficial do fabricante",
+        "Ele é sempre melhor que os modelos de pesos fechados da época",
+        "Ele dispensa computador potente, qualquer que seja o tamanho"
+      ],
+      "correta": 0,
+      "explicacao": "Pesos abertos significa que o arquivo do modelo está disponível para baixar e rodar, dentro dos termos de uma licença. Isso dá controle e privacidade, e a manutenção passa a ser sua."
+    },
+    {
+      "id": "m04-q3",
+      "aula": "m04-a3",
+      "pergunta": "Qual é uma boa estratégia para escolher o modelo de uma tarefa nova?",
+      "opcoes": [
+        "Começar pelo mais barato e só trocar se alguém reclamar do resultado",
+        "Escolher o primeiro colocado do ranking mais famoso do momento",
+        "Provar a tarefa no modelo mais capaz e depois testar os menores",
+        "Usar sempre o maior modelo disponível, para não correr risco"
+      ],
+      "correta": 2,
+      "explicacao": "Primeiro se descobre se a tarefa é possível e como é um bom resultado. Depois se desce a escada com os mesmos casos de teste, até o modelo mais barato que mantém a qualidade."
+    },
+    {
+      "id": "m04-q4",
+      "aula": "m04-a4",
+      "pergunta": "Como a maior parte dos geradores de imagem cria uma figura a partir de um texto?",
+      "opcoes": [
+        "Procura na internet a foto mais parecida com a descrição",
+        "Recorta e cola pedaços de imagens guardadas dentro do modelo",
+        "Desenha pixel por pixel, da esquerda para a direita, de uma vez só",
+        "Parte de ruído e o remove passo a passo, guiado pela descrição"
+      ],
+      "correta": 3,
+      "explicacao": "Na difusão, o modelo aprende a tirar ruído de uma imagem. Para gerar, começa do puro chuvisco e limpa aos poucos, com o texto dizendo o que deve aparecer."
+    },
+    {
+      "id": "m04-q5",
+      "diag": true,
+      "aula": "m04-a5",
+      "pergunta": "Você assina o plano pago de um aplicativo de chat e quer colocar o mesmo modelo dentro de um aplicativo seu. O que vale, em geral?",
+      "opcoes": [
+        "A assinatura do chat já cobre o uso do modelo dentro do seu aplicativo",
+        "Isso é feito pela API, que tem conta e cobrança próprias, por token",
+        "Basta informar a senha do chat ao seu aplicativo",
+        "Não é possível usar o modelo fora do aplicativo oficial"
+      ],
+      "correta": 1,
+      "explicacao": "Programas conversam com o modelo pela API, cobrada por token. A assinatura do aplicativo de chat é outro produto, com outra conta."
+    },
+    {
+      "id": "m04-q6",
+      "aula": "m04-a6",
+      "pergunta": "Um fornecedor anuncia que seu novo modelo lidera um benchmark famoso. Antes de trocar o modelo do seu projeto, qual cuidado importa mais?",
+      "opcoes": [
+        "Nenhum, porque liderar um benchmark famoso já garante a qualidade",
+        "Esperar o concorrente responder com um modelo ainda mais novo",
+        "Conferir se o novo modelo tem mais parâmetros que o anterior",
+        "Testar os candidatos nos exemplos reais da sua própria tarefa"
+      ],
+      "correta": 3,
+      "explicacao": "Benchmarks saturam, vazam e são medidos em condições favoráveis a quem divulga. O que decide é o desempenho nos casos reais da sua tarefa."
+    }
+  ],
+  "prova": [
+    {
+      "id": "m04-p1",
+      "aula": "m04-a2",
+      "pergunta": "Uma clínica quer resumir prontuários sem que os dados saiam dos seus computadores. Que caminho atende melhor a essa exigência?",
+      "opcoes": [
+        "Usar o plano pago de um aplicativo de chat, que é mais seguro",
+        "Rodar um modelo de pesos abertos em máquina própria",
+        "Enviar os prontuários pela API de um modelo fechado maior",
+        "Usar qualquer API, porque as APIs guardam os dados com quem chama"
+      ],
+      "correta": 1,
+      "explicacao": "Só um modelo rodando no próprio equipamento mantém os dados dentro de casa. Em troca, a clínica assume o custo das máquinas e da manutenção, e deve esperar qualidade um pouco abaixo do topo."
+    },
+    {
+      "id": "m04-p2",
+      "aula": "m04-a3",
+      "pergunta": "Um modelo custa 2 dólares por milhão de tokens de entrada e 10 por milhão de tokens de saída. Quanto custa uma chamada com 3.000 tokens de entrada e 1.000 de saída?",
+      "opcoes": [
+        "US$ 0,16",
+        "US$ 1,60",
+        "US$ 0,016",
+        "US$ 16,00"
+      ],
+      "correta": 2,
+      "explicacao": "Entrada: 3.000 × 2 ÷ 1.000.000 = 0,006. Saída: 1.000 × 10 ÷ 1.000.000 = 0,010. Total: 0,016 dólar, pouco mais de um centavo e meio."
+    },
+    {
+      "id": "m04-p3",
+      "aula": "m04-a6",
+      "pergunta": "Por que a nota de um modelo em um benchmark pode subir sem que a capacidade dele tenha subido na mesma medida?",
+      "opcoes": [
+        "Porque os benchmarks dão pontos extras para respostas rápidas",
+        "Porque as questões podem ter vazado para os dados de treino",
+        "Porque a nota depende do país e do idioma de quem faz a medição",
+        "Porque os benchmarks medem só o tamanho do modelo avaliado"
+      ],
+      "correta": 1,
+      "explicacao": "Contaminação e ajuste voltado para a prova inflam a nota. É o mesmo problema do aluno que decorou o gabarito: nota alta, capacidade nem tanto."
+    }
+  ]
+}
