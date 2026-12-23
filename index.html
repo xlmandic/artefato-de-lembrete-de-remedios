@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Remédios de hoje</title>
-<meta name="claude:search" content="Controle diário de remédios com um mostrador de 24 horas no estilo de um cronógrafo. A pessoa marca cada remédio e a hora, edita a lista em abas, com intervalo, prazo e alerta com som, e vê o histórico e a regularidade de 14 dias. Em cada horário dá para comentar, anexar fotos e PDF e perguntar ao Claude; outra tela explica cada remédio e o efeito de todos juntos. Visual claro ou escuro, sem enfeites, parecido com um porta-comprimidos ou controle de medicação.">
+<meta name="claude:search" content="Controle diário de remédios com um mostrador de 24 horas no estilo de um cronógrafo. A pessoa marca cada remédio e a hora, edita a lista em abas, com intervalo, prazo e alerta com som, e vê o histórico e a regularidade de 14 dias. Em cada horário dá para comentar, anexar fotos (inclusive HEIC) e PDF e perguntar ao Claude, que compara a foto nova com a anterior; outra tela explica cada remédio e o efeito de todos juntos. Visual claro ou escuro, sem enfeites, parecido com um porta-comprimidos ou controle de medicação.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -171,6 +171,7 @@ dd{font-size:15px;color:var(--mid);margin:3px 0 12px}
 .fre{font-size:13.5px;font-weight:500;min-height:44px;padding:0 6px;flex:none;text-decoration:underline;text-underline-offset:4px}
 .fx{width:44px;height:44px;display:grid;place-items:center;flex:none;color:var(--mid)}
 .pt{display:block;font-size:12.5px;color:var(--mid);margin-top:6px}
+.cmpn{font-size:13px;line-height:1.35;color:var(--mid);padding:2px 14px 8px}
 .ner{font-size:13.5px;color:var(--red);margin-top:6px}
 #nf{position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
 #vw{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column}
@@ -489,35 +490,38 @@ const packAtts=()=>{const o={};for(const k in atts){const l=atts[k].filter(a=>a.
 const keepAtts=()=>ls.set("rem-atts",packAtts());
 function loadAtts(v){if(v&&typeof v==="object")for(const k in v)if(Array.isArray(v[k])&&!(atts[k]||[]).length){const l=v[k].filter(fid).map(f=>({k:"a"+(++attN),st:"ok",id:f.id,name:String(f.name||"arquivo"),type:String(f.type||""),size:+f.size||0,w:+f.w||0,h:+f.h||0}));if(l.length)atts[k]=l}}
 loadAtts(ls.get("rem-atts",{}));
-const FE={vazio:"o arquivo está vazio",heic:"foto em HEIC não abre aqui; tire um print dela ou salve como JPG",office:"Word e Excel não entram; salve como PDF e anexe o PDF",tipo:"só entram fotos (JPG, PNG, WebP) e PDF",imagem:"não consegui abrir esta imagem",too_large:"passa de 32 MB",quota_or_state:"acabou o espaço da página para arquivos; apague comentários antigos com arquivo",rate_limited:"muitos envios seguidos; espere um minuto",upstream_auth:"não foi enviado: sua sessão expirou, recarregue a página",not_granted:"não foi enviado: esta visualização não tem permissão para guardar arquivos",capability_disabled:"não foi enviado: esta visualização não guarda arquivos"};
-const FIXO=new Set(["vazio","heic","office","tipo","imagem","too_large","unsupported_type"]);
+const FE={vazio:"o arquivo está vazio",heic:"não consegui converter esta foto HEIC; tire um print dela e anexe o print",heiclib:"não consegui converter a foto agora",heicmp:"foto grande demais para converter aqui; tire um print dela e anexe o print",office:"Word e Excel não entram; salve como PDF e anexe o PDF",tipo:"só entram fotos (JPG, PNG, WebP, HEIC) e PDF",imagem:"não consegui abrir esta imagem",too_large:"passa de 32 MB",quota_or_state:"acabou o espaço da página para arquivos; apague comentários antigos com arquivo",rate_limited:"muitos envios seguidos; espere um minuto",upstream_auth:"não foi enviado: sua sessão expirou, recarregue a página",not_granted:"não foi enviado: esta visualização não tem permissão para guardar arquivos",capability_disabled:"não foi enviado: esta visualização não guarda arquivos"};
+const FIXO=new Set(["vazio","heic","heicmp","office","tipo","imagem","too_large","unsupported_type"]);
 const upErr=e=>e&&e.code==="unsupported_type"&&e.message?String(e.message):FE[e&&e.code]||"não foi enviado"+(e&&e.code?" ("+e.code+")":"");
 const nap=ms=>new Promise(r=>setTimeout(r,ms));
 async function sniff(f){const u=new Uint8Array(await f.slice(0,1024).arrayBuffer()),t=String.fromCharCode(...u);
- return t.includes("%PDF-")?PDF:u[0]===255&&u[1]===216&&u[2]===255?"image/jpeg":t.slice(1,4)==="PNG"?"image/png":t.startsWith("GIF8")?"image/gif":t.startsWith("RIFF")&&t.slice(8,12)==="WEBP"?"image/webp":/^ftyp(hei|hev|mif1|msf1)/.test(t.slice(4))?"heic":t.startsWith("PK")||/\.(docx?|xlsx?|pptx?|od[tsp]|rtf)$/i.test(f.name||"")?"office":"tipo"}
+ return t.includes("%PDF-")?PDF:u[0]===255&&u[1]===216&&u[2]===255?"image/jpeg":t.slice(1,4)==="PNG"?"image/png":t.startsWith("GIF8")?"image/gif":t.startsWith("RIFF")&&t.slice(8,12)==="WEBP"?"image/webp":/^ftypavi[fs]/.test(t.slice(4))?"avif":/^ftyp(hei|hev|mif1|msf1)/.test(t.slice(4))?"heif":t.startsWith("PK")||/\.(docx?|xlsx?|pptx?|od[tsp]|rtf)$/i.test(f.name||"")?"office":"tipo"}
 async function withImg(b,fn){const u=URL.createObjectURL(b);try{const im=new Image();im.src=u;try{await im.decode()}catch(e){throw{code:"imagem"}}return await fn(im)}finally{URL.revokeObjectURL(u)}}
 const jpg=(c,q)=>new Promise((ok,no)=>c.toBlob(b=>{c.width=c.height=0;b?ok(b):no({code:"imagem"})},"image/jpeg",q));
 /* foto grande é reduzida pela área, não pelo lado: envia rápido, perde os dados de localização e print comprido de tela continua legível */
 const fit=(w,h,mp,cap)=>Math.min(cap,Math.sqrt(mp/(w*h)),9000/Math.max(w,h));
-async function prep(f){
+const enc=async(src,w,h,k)=>{const c=document.createElement("canvas"),cw=c.width=Math.round(w*k),ch=c.height=Math.round(h*k),x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,cw,ch);x.imageSmoothingQuality="high";x.drawImage(src,0,0,cw,ch);return{b:await jpg(c,.88),type:"image/jpeg",w:cw,h:ch}};
+async function prep(f,a){
  if(!f.size)throw{code:"vazio"};
  const type=await sniff(f);
  if(type===PDF){if(f.size>MAXB)throw{code:"too_large"};return{b:new Blob([f],{type}),type}}
+ if(type==="heif"||type==="avif"){a.cv=1;drawAtts();await nap(30);
+  try{return await withImg(f,im=>enc(im,im.naturalWidth,im.naturalHeight,fit(im.naturalWidth,im.naturalHeight,7e6,1)))}catch(e){if(type==="avif")throw{code:"imagem"}}
+  const c=await heifCanvas(f);try{return await enc(c,c.width,c.height,fit(c.width,c.height,7e6,1))}finally{c.close?c.close():c.width=c.height=0}}
  if(!type.startsWith("image/"))throw{code:type};
  return withImg(f,async im=>{const w=im.naturalWidth,h=im.naturalHeight,k=fit(w,h,7e6,1);
   if(k===1&&f.size<=2.5e6)return{b:new Blob([f],{type}),type,w,h};
-  const c=document.createElement("canvas"),cw=c.width=Math.round(w*k),ch=c.height=Math.round(h*k),x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,cw,ch);x.imageSmoothingQuality="high";x.drawImage(im,0,0,cw,ch);
-  return{b:await jpg(c,.88),type:"image/jpeg",w:cw,h:ch}})}
+  return enc(im,w,h,k)})}
 async function send(b,type){try{return await S.assets.upload(b,{type})}catch(e){if(!e||e.code!=="store_unavailable")throw e;await nap(1500);return S.assets.upload(b,{type})}}
 function runAtt(a){a.st="up";a.err="";drawAtts();
  a.done=upQ=upQ.then(async()=>{
   try{if(a.gone)return;
-   const r=a.r||(a.r=await prep(a.f));a.type=r.type;a.size=r.b.size;a.w=r.w||0;a.h=r.h||0;if(r.type!==PDF&&!a.url)a.url=URL.createObjectURL(r.b);drawAtts();
+   const r=a.r||(a.r=await prep(a.f,a));if(a.gone)return;if(a.cv){a.cv=0;a.name=a.name.replace(/\.(hei[cf]s?|hif|avifs?)$/i,"")+".jpg"}a.type=r.type;a.size=r.b.size;a.w=r.w||0;a.h=r.h||0;if(r.type!==PDF&&!a.url)a.url=URL.createObjectURL(r.b);drawAtts();
    const up=await send(r.b,r.type);if(a.gone){S.assets.delete(up.id).catch(()=>{});return}
    a.id=up.id;if(r.b.size<8e6)blobs[a.id]=r.b;if(a.url)locU[a.id]=a.url;a.st="ok";a.f=a.r=null}
-  catch(e){a.st="err";a.err=upErr(e);a.re=!FIXO.has(e&&e.code)}
+  catch(e){a.cv=0;a.st="err";a.err=upErr(e);a.re=!FIXO.has(e&&e.code)}
   keepAtts();drawAtts()})}
-function addFiles(key,fs){const l=atts[key]||(atts[key]=[]);
+function addFiles(key,fs){const l=atts[key]||(atts[key]=[]);imax();
  for(const f of fs){if(l.length>=MAXF){nmsg[key]="Cada comentário leva até "+MAXF+" arquivos.";break}
   const a={k:"a"+(++attN),name:String(f.name||"arquivo").replace(/[\u0000-\u001f]/g,"").slice(0,120),size:f.size,type:"",f};l.push(a);runAtt(a)}
  render()}
@@ -531,10 +535,21 @@ async function dropAtt(k){const[key,a]=findAtt(k);if(!a)return;
  atts[key]=atts[key].filter(x=>x!==a);a.gone=true;nmsg[key]="";keepAtts();render();drawAtts();if(!a.id)return;
  try{await S.assets.delete(a.id);delete blobs[a.id]}
  catch(e){a.gone=false;(atts[key]||(atts[key]=[])).push(a);nmsg[key]="Não consegui apagar o arquivo agora. Tente de novo.";keepAtts();render();drawAtts()}}
+/* fotos de comentários anteriores da mesma aba vão junto com a de agora, para o Claude dizer se melhorou: até duas do último comentário com foto e uma do penúltimo, conforme o lugar que sobrar. O Claude termina a resposta com [[foto:corpo]] ou [[foto:outra]]; a marca sai do texto e fica no comentário, para foto de papel não virar "foto anterior" */
+const PICRE=/\s*[*_`]*\[{1,2}\s*foto\s*:\s*([^\]\n]{0,40})\]{1,2}[*_`]*/gi;
+const cutPic=(t,live)=>{let k="";const s=String(t).replace(PICRE,(m,v)=>{k=/corp/i.test(v)?"corpo":/^outr/i.test(v)?"outra":k;return""}).replace(live?/\s*[*_`]*\[{1,2}\s*(f(o(t(o(\s*:[^\]\n]{0,40}\]?)?)?)?)?)?$/i:/\s*[*_`]*\[{1,2}\s*foto\s*:[^\]\n]{0,40}$/i,"").trim();return[s,k]};
+const isPic=f=>f.type!==PDF,PICT=/^image\/(jpeg|png|webp|gif)$/;
+const prevPics=(g,d,at,id)=>{const o=[];for(const x of Object.values(allNotes()).filter(x=>x.id!==id&&(x.g||"g0")===g&&typeof x.at==="number"&&isFinite(x.at)&&DAYRE.test(x.d)&&(x.d<d||x.d===d&&x.at<at)&&x.pic!=="outra"&&nfiles(x).some(isPic)).sort((a,b)=>a.d===b.d?b.at-a.at:a.d<b.d?1:-1).slice(0,2))for(const f of nfiles(x).filter(isPic).slice(0,o.length?1:2))o.push({f,n:x});return o};
+/* dia do comentário como no histórico (madrugada conta no dia anterior); a hora só aparece se ele foi escrito naquele mesmo dia */
+const sameDay=n=>lkey(n.at)===n.d,dWhen=n=>dmy(n.d)+(sameDay(n)?", "+hm(n.at):"");
+const cmpLab=n=>{const l=Array.isArray(n.cmp)?n.cmp.filter(x=>x&&typeof x==="object"&&DAYRE.test(x.d)&&Number.isFinite(x.at)&&x.at>1e12&&x.at<1e14).slice(0,3):[];return l.length?(l.reduce((t,x)=>t+(x.n>1?x.n:1),0)>1?"Fotos anteriores enviadas para comparar: ":"Foto anterior enviada para comparar: ")+l.map(dWhen).join(" e ")+".":""};
+/* quantas imagens cabem numa pergunta: lido uma vez, quando a primeira foto entra na caixa */
+const imax=()=>{if(S.imax===undefined&&!S.imaxP&&S.sample&&S.sample.limits)S.imaxP=S.sample.limits().then(l=>{S.imax=l&&l.images&&l.images.maxCount||0},()=>{S.imax=0}).then(()=>drawAtts());return S.imax||0};
+const cmpHint=key=>{const l=atts[key]||[];if(!l.some(a=>a.st==="ok"&&isPic(a))||l.length>=imax())return"";const pv=prevPics(curTab(sel),sel,Date.now(),"")[0];return pv?`<p class="cmpn">Ao perguntar, o Claude compara com a foto de ${dWhen(pv.n)}.</p>`:""};
 const XS='<svg viewBox="0 0 14 14"><path d="M3 3l8 8M11 3l-8 8"/></svg>';
 const thumb=(f,u)=>f.type===PDF?'<span class="th">PDF</span>':u?`<img class="th" src="${esc(u)}" alt="">`:`<span class="th">${f.st==="err"?"!":"…"}</span>`;
-const attHTML=key=>(atts[key]||[]).map(a=>`<div class="fr${a.st==="err"?" err":""}"><button class="fo" data-aopen="${a.k}"${a.st==="ok"?"":" disabled"}>${thumb(a,a.url||(a.id?furl(a):""))}<span class="fn"><b>${esc(a.name)}</b><small>${esc(a.st==="up"?"enviando…":a.st==="err"?a.err:fsize(a.size)+" · pronto")}</small></span></button>${a.st==="err"&&a.re?`<button class="fre" data-are="${a.k}">Tentar de novo</button>`:""}<button class="fx" data-adel="${a.k}" aria-label="Tirar ${esc(a.name)}">${XS}</button></div>`).join("");
-function drawAtts(){for(const ds of B()){const el=$("na-"+ds.k);if(!el)continue;const h=attHTML(dk(ds.k));if(el.__h!==h){el.innerHTML=h;el.__h=h}}}
+const attHTML=key=>(atts[key]||[]).map(a=>`<div class="fr${a.st==="err"?" err":""}"><button class="fo" data-aopen="${a.k}"${a.st==="ok"?"":" disabled"}>${thumb(a,a.url||(a.id?furl(a):""))}<span class="fn"><b>${esc(a.name)}</b><small>${esc(a.st==="up"?(a.cv?"convertendo a foto…":"enviando…"):a.st==="err"?a.err:fsize(a.size)+" · pronto")}</small></span></button>${a.st==="err"&&a.re?`<button class="fre" data-are="${a.k}">Tentar de novo</button>`:""}<button class="fx" data-adel="${a.k}" aria-label="Tirar ${esc(a.name)}">${XS}</button></div>`).join("");
+function drawAtts(){for(const ds of B()){const el=$("na-"+ds.k);if(!el)continue;const h=attHTML(dk(ds.k))+cmpHint(dk(ds.k));if(el.__h!==h){el.innerHTML=h;el.__h=h}}}
 const filesHTML=n=>{const l=nfiles(n);return l.length?`<div class="fl">${l.map((f,i)=>`<div class="fr"><button class="fo" data-fopen="${esc(n.id)}|${i}">${thumb(f,furl(f))}<span class="fn"><b>${esc(f.name||"arquivo")}</b><small>${f.type===PDF?"PDF":"foto"} · ${fsize(+f.size||0)}</small></span></button></div>`).join("")}</div>`:""};
 document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&t.classList.contains("th")){const q=document.createElement("span");q.className="th";q.textContent="?";t.replaceWith(q)}},true);
 async function fblob(f){if(blobs[f.id])return blobs[f.id];
@@ -545,7 +560,26 @@ const RE={baixar:"Não consegui abrir o arquivo guardado agora. Tente de novo.",
 const PJS=[["pdf.min.js","sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e"],["pdf.worker.min.js","sha384-SnzOobpRMLXZ52iJvZm/C0fYw0OQemTXzTjIsdsfMcrCtCEe9qgzxTd3RSklO5x2"]];
 let pdfP=null;
 const loadJs=(src,sri)=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.integrity=sri;e.crossOrigin="anonymous";e.onload=ok;e.onerror=()=>{e.remove();no()};document.head.append(e)});
-const pdfLib=()=>pdfP||(pdfP=(async()=>{for(const[f,h]of PJS){let ok=false;for(const base of["https://cdn.jsdelivr.net/npm/","https://unpkg.com/"]){try{await loadJs(base+"pdfjs-dist@3.11.174/build/"+f,h);ok=true;break}catch(e){}}if(!ok)throw{code:"pdflib"}}if(!window.pdfjsLib)throw{code:"pdflib"};return window.pdfjsLib})().catch(e=>{pdfP=null;throw e}));
+const CDN=["https://cdn.jsdelivr.net/npm/","https://unpkg.com/"];
+const pdfLib=()=>pdfP||(pdfP=(async()=>{for(const[f,h]of PJS){let ok=false;for(const base of CDN){try{await loadJs(base+"pdfjs-dist@3.11.174/build/"+f,h);ok=true;break}catch(e){}}if(!ok)throw{code:"pdflib"}}if(!window.pdfjsLib)throw{code:"pdflib"};return window.pdfjsLib})().catch(e=>{pdfP=null;throw e}));
+/* foto HEIC (iPhone, Samsung) ou AVIF vira JPG aqui mesmo, antes de ser guardada. O navegador tenta abrir sozinho; se não abrir, o conversor é buscado só nessa hora, em versão fixa e conferida por soma. Onde não roda WebAssembly, vale a versão em JavaScript */
+const HJS=[["libheif-wasm/libheif-bundle.js","sha384-x9UvWia1cwXQ1bSGV24+ZOT7MoeR/up1MJPAiPzn19qQSowlk92cXyvr1MoeWVSd"],["libheif/libheif.js","sha384-ztV2t0RHi7KtpnoQlpdBXNfSu1UQI3zbytGdEDWX1vLoL8P3xqK1AX7hmwqSpMyN"]];
+let heifP=null;
+const heifLib=()=>heifP||(heifP=(async()=>{for(const[f,h]of HJS){let ok=false;for(const base of CDN){try{await loadJs(base+"libheif-js@1.23.7/"+f,h);ok=true;break}catch(e){}}if(!ok)break;try{const F=window.libheif;new(F().HeifDecoder)();return F}catch(e){}}throw{code:"heiclib"}})().catch(e=>{heifP=null;throw e}));
+/* fotos de iPhone usam o espaço de cor Display P3; sem avisar isso ao navegador, o vermelho sairia mais fraco do que no JPG da mesma foto */
+const isP3=u=>{const t=new TextDecoder("latin1").decode(u.subarray(0,262144)),i=t.indexOf("colrnclx");return t.includes("Display P3")||i>=0&&u[i+8]===0&&u[i+9]===12};
+async function heifCanvas(f){
+ /* um conversor novo a cada foto: a memória dele (dezenas de MB) é devolvida no fim. Acima de 26 MP não tenta: no celular faltaria memória */
+ const m=(await heifLib())(),d=new m.HeifDecoder();let l=[],un;
+ try{const u=new Uint8Array(await f.arrayBuffer());l=d.decode(u)||[];
+  const im=l.find(x=>x.is_primary())||l[0],w=im?im.get_width():0,h=im?im.get_height():0;
+  if(!(w>0&&h>0))throw 0;if(w*h>2.6e7)throw{code:"heicmp"};
+  let id;try{id=isP3(u)?new ImageData(w,h,{colorSpace:"display-p3"}):new ImageData(w,h)}catch(e){id=new ImageData(w,h)}
+  const px=await new Promise((ok,no)=>{setTimeout(no,45000);un=()=>no();addEventListener("unhandledrejection",un);im.display(id,r=>r?ok(r):no())}),k=fit(w,h,7e6,1);
+  try{return await createImageBitmap(px,{resizeWidth:Math.round(w*k),resizeHeight:Math.round(h*k),resizeQuality:"high"})}catch(e){}
+  const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").putImageData(px,0,0);return c}
+ catch(e){throw{code:e&&e.code==="heicmp"?"heicmp":"heic"}}
+ finally{removeEventListener("unhandledrejection",un);for(const x of l)try{x.free()}catch(e){}try{if(d.decoder)m.heif_context_free(d.decoder)}catch(e){}d.decoder=null}}
 async function pdfOpen(b){const L=await pdfLib();try{return await L.getDocument({data:await b.arrayBuffer(),isEvalSupported:false,useSystemFonts:true,verbosity:0}).promise}catch(e){throw{code:e&&e.name==="PasswordException"?"pdfsenha":"pdfruim"}}}
 async function pdfText(d,i){const c=await(await d.getPage(i)).getTextContent();return c.items.map(x=>(x.str||"")+(x.hasEOL?"\n":" ")).join("").replace(/[ \t]+/g," ").replace(/ ?\n ?/g,"\n").replace(/\n{3,}/g,"\n\n").trim()}
 async function pdfPage(d,i,mp){const g=await d.getPage(i),v1=g.getViewport({scale:1}),v=g.getViewport({scale:fit(v1.width,v1.height,mp,4)}),c=document.createElement("canvas"),w=c.width=Math.ceil(v.width),h=c.height=Math.ceil(v.height);
@@ -576,10 +610,13 @@ async function slices(b,per){return withImg(b,async im=>{const w=im.naturalWidth
  const full=per>need,n=Math.min(need,per),L=Math.min(T,Math.ceil(T/n*1.1)),parts=[];
  for(let i=0;i<n;i++){const o=Math.round(i*(T-L)/(n-1)),c=document.createElement("canvas");c.width=up?w:L;c.height=up?L:h;c.getContext("2d").drawImage(im,up?0:-o,up?-o:0);parts.push(await jpg(c,.9))}
  return{full,parts,dir}})}
-async function gather(fs){
+const small=b=>withImg(b,async im=>{const w=im.naturalWidth,h=im.naturalHeight,k=fit(w,h,1.6e6,1);return k===1&&PICT.test(b.type)?b:(await enc(im,w,h,k)).b});
+/* nome de arquivo dentro do pedido: sem quebra de linha nem aspas, para não se passar por outra linha */
+const fnm=f=>String(f&&f.name||"arquivo").replace(/[\u0000-\u001f\u007f]+/g," ").replace(/"/g,"'").trim().slice(0,120),qn=f=>'"'+fnm(f)+'"';
+async function gather(fs,note){
  const lim=S.sample.limits?await S.sample.limits().catch(()=>null):null,max=lim&&lim.images&&lim.images.maxCount||0,lines=[],must=[],opt=[],info=[],docs=[];
  try{
-  for(let i=0;i<fs.length;i++){const f=fs[i],nm='"'+String(f.name||"arquivo").replace(/"/g,"'")+'"',b=await fblob(f);
+  for(let i=0;i<fs.length;i++){const f=fs[i],nm=qn(f),b=await fblob(f);
    if(f.type!==PDF){lines.push((i+1)+". "+nm+", foto ou imagem.");must.push({i:-1,t:"foto "+nm,get:async()=>b});continue}
    const d=await pdfOpen(b);docs.push(d);const n=d.numPages,txt=[];let len=0;
    for(let q=1;q<=Math.min(n,PMAX)&&len<TMAX;q++){const t=await pdfText(d,q),odd=t.replace(/[\wÀ-ÿ\s.,;:()%/+\-–<>=°ºª"'*]/g,"").length,pg={i,t:"página "+q+" de "+nm,get:async()=>(await pdfPage(d,q,7e6)).b};
@@ -587,16 +624,22 @@ async function gather(fs){
    info.push({i,nm,n,tx:txt.length});
    lines.push((i+1)+". "+nm+", PDF de "+n+(n===1?" página":" páginas")+(txt.length?'. Texto:\n"""\n'+txt.join("\n\n")+'\n"""':", só com imagem."))}
   if(must.length&&!max)throw{code:"images_unavailable"};
-  const go=must.slice(0,max),extra=opt.slice(0,Math.max(0,Math.min(4,max-(go.length*3<=max?go.length*3:go.length)))),per=go.length?Math.floor((max-extra.length)/go.length):0,imgs=[],lab=[],part=[],add=(b,t)=>{imgs.push(b);lab.push("- imagem "+imgs.length+": "+t)};
+  /* a foto de agora vem primeiro e nunca perde lugar para foto antiga: só se reserva um lugar para a anterior quando tudo o que é de agora cabe */
+  must.sort((a,b)=>(a.i<0?0:1)-(b.i<0?0:1));
+  const cand=note&&must.some(x=>x.i<0)?prevPics(note.g||"g0",note.d,note.at,note.id):[],keep=cand.length&&must.length<max?1:0,mx=max-keep,go=must.slice(0,mx),shot=go.some(x=>x.i<0),
+   res=opt.length?Math.min(opt.length,4,mx-(go.length*3<=mx?go.length*3:go.length)):0,per=go.length?Math.floor((mx-res)/go.length):0,imgs=[],lab=[],part=[],prev=[],add=(b,t)=>{imgs.push(b);lab.push("- imagem "+imgs.length+": "+t)};
   for(const x of go){const b=await x.get(),r=await slices(b,per);if(r.full)add(b,x.t+(r.parts.length?", inteira":""));r.parts.forEach((c,j)=>add(c,x.t+", parte "+(j+1)+" de "+r.parts.length+", "+r.dir))}
+  const extra=opt.slice(0,Math.max(0,Math.min(4,mx-imgs.length)));
   for(const x of extra)add(await x.get(),x.t+", para ver carimbo, manuscrito ou figura que não estejam no texto");
+  /* foto anterior que não abre é pulada: ela é só apoio, não pode travar a pergunta */
+  if(keep&&shot)for(const c of cand){if(imgs.length>=max)break;try{add(await small(await fblob(c.f)),"foto anterior "+qn(c.f)+", do comentário de "+fromKey(c.n.d).toLocaleDateString("pt-BR")+(sameDay(c.n)?" às "+hm(c.n.at):""));const q=prev.find(x=>x.at===c.n.at);if(q)q.n++;else prev.push({d:c.n.d,at:c.n.at,n:1})}catch(e){}}
   for(const d of info){const r=d.tx+go.filter(x=>x.i===d.i).length;if(r<d.n)part.push(r+" de "+d.n+" páginas de "+d.nm)}
   const ph=must.filter(x=>x.i<0).length,sp=go.filter(x=>x.i<0).length;if(sp<ph)part.push(sp+" de "+ph+" fotos");
-  return{lines,lab,imgs,only:opt.length>extra.length,part:part.length?"O Claude leu só "+part.join(" e ")+".":""}
+  return{lines,lab,imgs,only:opt.length>extra.length,part:part.length?"O Claude leu só "+part.join(" e ")+".":"",prev,first:shot&&!cand.length,pic:shot}
  }finally{for(const d of docs)d.destroy()}}
 function noteHTML(n){
  const rep=n.id in asking?`<div class="rp" id="rp-${n.id}"><b>Claude</b><span>${esc(asking[n.id]||"Pensando…")}</span></div>`:
-  n.reply?`<div class="rp"><b>Claude${n.replyAt?" · "+hm(n.replyAt):""}</b>${esc(n.reply)}${n.part?`<small class="pt">${esc(n.part)}</small>`:""}</div>`:askErr[n.id]?`<div class="rp err">${esc(askErr[n.id])}</div>`:"";
+  n.reply?`<div class="rp"><b>Claude${n.replyAt?" · "+hm(n.replyAt):""}</b>${esc(n.reply)}${n.part?`<small class="pt">${esc(n.part)}</small>`:""}${cmpLab(n)?`<small class="pt">${esc(cmpLab(n))}</small>`:""}</div>`:askErr[n.id]?`<div class="rp err">${esc(askErr[n.id])}</div>`:"";
  const acts=delg[n.id]||n.id in asking?"":(!n.reply&&S.sample?`<button data-nreask="${n.id}">Perguntar ao Claude</button>`:"")+`<button data-ndel="${n.id}" class="${delArm===n.id?"arm":""}">${delArm===n.id?"Toque de novo para apagar":"Apagar"}</button>`;
  return`<li><p class="nt"><time>${hm(n.at)}</time>${esc(n.text)}</p>${filesHTML(n)}${rep}${delg[n.id]?'<p class="nmsg">Apagando…</p>':""}${nErr[n.id]?`<p class="ner">${esc(nErr[n.id])}</p>`:""}${acts?`<div class="na">${acts}</div>`:""}</li>`}
 function notesHTML(ds){
@@ -624,7 +667,7 @@ function prompt(n,ex){
  const all=allBlocks(n.d),multi=planOf(n.d).groups.length>1,tag=x=>multi?x.g.name+" · ":"",gc=(planOf(n.d).groups.find(x=>x.id===(n.g||"g0"))||{}).cond||"";
  const rx=all.map(x=>tag(x)+x.b.name+" ("+x.b.win+"): "+x.b.items.map(i=>i[1]+" "+i[2]).join(", ")).join("\n");
  const day=all.map(x=>{const ds=x.b,d=view(n.d)[ds.sk],tk=ds.items.filter(i=>d[i[0]]).map(i=>i[1]+" às "+hm(d[i[0]])),miss=req(ds).filter(i=>!d[i[0]]).map(i=>i[1]);return tag(x)+ds.name+": "+(tk.length?"tomou "+tk.join(", ")+(miss.length?"; não marcou "+miss.join(", "):""):"nada marcado")}).join("\n");
- const rec=Object.values(allNotes()).filter(x=>x.id!==n.id&&x.at<=n.at&&x.at>n.at-7*864e5).sort((a,b)=>a.at-b.at).slice(-8).map(x=>"- "+fromKey(x.d).toLocaleDateString("pt-BR")+", "+pName(x.p).toLowerCase()+", "+hm(x.at)+": "+x.text+(nfiles(x).length?" [anexou: "+nfiles(x).map(f=>f.name).join(", ")+"]":"")+(x.reply?"\n  (resposta dada: "+x.reply.slice(0,nfiles(x).length?900:280)+")":"")).join("\n");
+ const rec=Object.values(allNotes()).filter(x=>x.id!==n.id&&x.at<=n.at&&x.at>n.at-7*864e5).sort((a,b)=>a.at-b.at).slice(-8).map(x=>"- "+fromKey(x.d).toLocaleDateString("pt-BR")+", "+pName(x.p).toLowerCase()+", "+hm(x.at)+": "+x.text+(nfiles(x).length?" [anexou: "+nfiles(x).map(fnm).join(", ")+"]":"")+(x.reply?"\n  (resposta dada: "+x.reply.slice(0,nfiles(x).length?900:280)+")":"")).join("\n");
  const evs=planOf(n.d).meds.filter(m=>m&&m.ev&&!medEnded(m,n.d)).map(m=>"- "+m.name+": "+medSum(m,n.d)).join("\n");
  return`Você é o Claude, respondendo dentro do aplicativo pessoal de controle de remédios de uma pessoa, em português do Brasil. A pessoa escreveu um comentário no horário ${pWhen(n.p)}${multi?' (aba "'+gName(n.g||"g0",n.d)+'")':""} e quer a sua resposta.
 
@@ -651,19 +694,22 @@ ${multi?`- A pessoa toma os remédios de todas as abas ao mesmo tempo, e eles po
 - Em exame, comente os valores que o próprio laudo traz fora da referência e o que vale perguntar a quem pediu o exame. Não feche diagnóstico.
 - Compare com a lista de remédios do aplicativo: se o documento trouxer remédio, dose, intervalo ou duração diferente do que está cadastrado, diga qual é a diferença e oriente conferir com quem receitou.
 - Em foto da pele, de ferida ou do corpo, descreva só o que se vê, sem diagnóstico, e diga que sinais pedem atendimento hoje.
-`:""}- Se mencionar uso de álcool ou de drogas, ou vontade de usar, sem julgamento: diga os riscos com estes remédios, o que fazer e incentive contar ao médico e buscar apoio (CAPS AD, grupos).`}
+${ex.prev.length?`- Fotos anteriores: as imagens marcadas como "foto anterior" são de comentários mais antigos desta mesma aba e vieram para comparar. Se a foto de agora e uma anterior mostram a mesma parte do corpo ou a mesma lesão, compare com a anterior mais recente que mostre isso e comece a resposta (depois do aviso de emergência, se houver) dizendo, em uma frase, se parece melhor, igual ou pior do que na foto daquele dia e hora, ou que não dá para dizer. Depois conte o que mudou no que se vê: tamanho e borda da área vermelha, inchaço, cor, brilho da pele, bolhas, feridas, secreção. Se a luz, o ângulo ou a distância mudaram, diga que isso atrapalha a comparação e peça a próxima foto no mesmo lugar, com a mesma luz e na mesma posição. Foto não mostra dor, calor nem febre: pergunte como estão. Se nenhuma foto anterior mostra a mesma coisa, diga que não havia foto para comparar e descreva a de agora. Chame as fotos de "a foto de agora" e "a foto de" tal dia e hora, sem citar nome de arquivo. Parecer melhor na foto não é motivo para parar ou mudar remédio.
+`:ex.first?`- Esta é a primeira foto de acompanhamento desta aba, então não há com o que comparar. Se ela mostra pele, ferida ou parte do corpo, descreva tamanho, cor, borda e inchaço de um jeito que sirva de base, e diga que a próxima foto será comparada com esta se for tirada no mesmo lugar, com a mesma luz e na mesma posição.
+`:""}`:""}- Se mencionar uso de álcool ou de drogas, ou vontade de usar, sem julgamento: diga os riscos com estes remédios, o que fazer e incentive contar ao médico e buscar apoio (CAPS AD, grupos).${ex&&ex.pic?`
+- Última linha: termine com uma linha só com [[foto:corpo]], se alguma foto de agora mostra pele, ferida ou parte do corpo, ou só com [[foto:outra]], se mostra papel, tela, embalagem ou qualquer outra coisa. Essa linha é para o aplicativo guardar: não a comente e não escreva nada depois dela.`:""}`}
 async function askNote(id){
  const n=allNotes()[id];if(!n||!S.sample)return;
  const fs=nfiles(n);asking[id]=fs.length?"Lendo o arquivo…":"";delete askErr[id];render();
  try{
-  const ex=fs.length?await gather(fs):null,op={modelTier:ex?"complex":"default",cache:false,onText:({text})=>{asking[id]=text;const el=$("rp-"+id);if(el)el.lastChild.textContent=text}};
+  const ex=fs.length?await gather(fs,n):null,op={modelTier:ex?"complex":"default",cache:false,onText:({text})=>{const t=cutPic(text,1)[0];asking[id]=t;const el=$("rp-"+id);if(el)el.lastChild.textContent=t||"Pensando…"}};
   if(ex){asking[id]="";render();if(ex.imgs.length)op.images=ex.imgs}
   const res=await S.sample(prompt(n,ex),op);
-  const reply=String(res&&res.text||"").trim();delete asking[id];
+  const[reply,pk]=cutPic(res&&res.text||"");delete asking[id];
   if(!reply)throw{code:"resposta vazia"};
-  const at=Date.now(),loc=allNotes()[id];if(loc){loc.reply=reply;loc.replyAt=at;if(ex&&ex.part)loc.part=ex.part}
+  const loc=allNotes()[id],up=Object.assign({reply,replyAt:Date.now()},ex&&ex.part?{part:ex.part}:{},ex&&ex.prev.length?{cmp:ex.prev}:{},ex&&ex.pic&&pk?{pic:pk}:{});if(loc)Object.assign(loc,up);
   render();
-  try{await S.db.collection("notes").doc(id).update(Object.assign({reply,replyAt:at},ex&&ex.part?{part:ex.part}:{}))}catch(e){askErr[id]="A resposta apareceu, mas não foi guardada ("+(e&&e.code||"erro")+")."}
+  try{await S.db.collection("notes").doc(id).update(up)}catch(e){askErr[id]="A resposta apareceu, mas não foi guardada ("+(e&&e.code||"erro")+")."}
  }catch(e){delete asking[id];const c=e&&e.code;
   askErr[id]=RE[c]?RE[c]:c==="not_granted"?"Sem permissão para perguntar ao Claude nesta visualização.":c==="rate_limited"?"Muitas perguntas seguidas. Tente de novo em alguns minutos.":"Não consegui responder agora"+(c?" ("+c+")":"")+". Toque em Perguntar ao Claude para tentar de novo.";
   if(c==="not_granted")S.sample=null}
@@ -867,7 +913,7 @@ function drawHist(){
  $("hf-all").className=hf==="all"?"act":"";$("hf-notes").className=hf==="notes"?"act":"";
  const hh=(days.slice(0,hLim).map(k=>
   `<section class="hday"><h3><span>${esc(longDate(fromKey(k)))}${k===t?" · hoje":""}</span><button data-hopen="${k}">Abrir</button></h3>`+(hf==="notes"?"":histDay(k))+
-  notesOf(k).map(n=>`<div class="hn"><p class="nt"><time>${esc(noteLab(n))} · ${hm(n.at)}</time>${esc(n.text)}</p>${filesHTML(n)}${n.reply?`<div class="rp"><b>Claude</b>${esc(n.reply)}${n.part?`<small class="pt">${esc(n.part)}</small>`:""}</div>`:""}</div>`).join("")+`</section>`).join("")||'<p class="gp">Nenhum comentário ainda.</p>')+
+  notesOf(k).map(n=>`<div class="hn"><p class="nt"><time>${esc(noteLab(n))} · ${hm(n.at)}</time>${esc(n.text)}</p>${filesHTML(n)}${n.reply?`<div class="rp"><b>Claude</b>${esc(n.reply)}${n.part?`<small class="pt">${esc(n.part)}</small>`:""}${cmpLab(n)?`<small class="pt">${esc(cmpLab(n))}</small>`:""}</div>`:""}</div>`).join("")+`</section>`).join("")||'<p class="gp">Nenhum comentário ainda.</p>')+
   (days.length>hLim?`<button class="more" id="hmore">Mostrar dias anteriores</button>`:"");
  if(hh!==histH){$("hlist").innerHTML=hh;histH=hh}
 }
